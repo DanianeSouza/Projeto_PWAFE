@@ -4,16 +4,18 @@ Enciclopédia One Piece · PWAFE 2026/27
 
 **Quadro de tarefas:** [GitHub Project "Enciclopédia One Piece"](https://github.com/users/DanianeSouza/projects/5) · **Repositório:** [DanianeSouza/Projeto_PWAFE](https://github.com/DanianeSouza/Projeto_PWAFE)
 
-A avaliação é **individual**: cada pessoa tem de saber **explicar e alterar** o código das suas partes, e o histórico do Git tem de mostrar quem fez o quê. Por isso, cada pessoa tem uma parte inteira e identificável, com 4 cards.
+A avaliação é **individual**: cada pessoa tem de saber **explicar e alterar** o código das suas partes, e o histórico do Git tem de mostrar quem fez o quê. Por isso, cada pessoa tem uma parte inteira e identificável, com 4 cards e 1 extra.
 
 ## Quem faz o quê
 
 | Pessoa | Nº | Parte | Cards | Casos de uso | Matéria das aulas |
 |---|---|---|---|---|---|
-| Daniane Souza | 2025055 | Estrutura, navegação e detalhe | [#1](https://github.com/DanianeSouza/Projeto_PWAFE/issues/1) [#2](https://github.com/DanianeSouza/Projeto_PWAFE/issues/2) [#3](https://github.com/DanianeSouza/Projeto_PWAFE/issues/3) [#4](https://github.com/DanianeSouza/Projeto_PWAFE/issues/4) | UC04 | T01, T02, rotas, T04 (efeito com [id]) |
-| Diogo Santos | 2025001 | Dados da API e listagem | [#5](https://github.com/DanianeSouza/Projeto_PWAFE/issues/5) [#6](https://github.com/DanianeSouza/Projeto_PWAFE/issues/6) [#7](https://github.com/DanianeSouza/Projeto_PWAFE/issues/7) [#8](https://github.com/DanianeSouza/Projeto_PWAFE/issues/8) | UC01, UC09 | T04, PL04 |
-| Daniel Souza | 2025057 | Pesquisa, filtro e ordenação | [#9](https://github.com/DanianeSouza/Projeto_PWAFE/issues/9) [#10](https://github.com/DanianeSouza/Projeto_PWAFE/issues/10) [#11](https://github.com/DanianeSouza/Projeto_PWAFE/issues/11) [#12](https://github.com/DanianeSouza/Projeto_PWAFE/issues/12) | UC02, UC03 | T03, PL03 (ex. 6) |
-| Guilherme Gomes | 2025132 | Lista pessoal e formulário | [#13](https://github.com/DanianeSouza/Projeto_PWAFE/issues/13) [#14](https://github.com/DanianeSouza/Projeto_PWAFE/issues/14) [#15](https://github.com/DanianeSouza/Projeto_PWAFE/issues/15) [#16](https://github.com/DanianeSouza/Projeto_PWAFE/issues/16) | UC05 a UC08 | T03, PL03 (ex. 1 a 4) |
+| Daniane Souza | 2025055 | Estrutura, tema, navegação e detalhe | [#1](https://github.com/DanianeSouza/Projeto_PWAFE/issues/1) [#2](https://github.com/DanianeSouza/Projeto_PWAFE/issues/2) [#3](https://github.com/DanianeSouza/Projeto_PWAFE/issues/3) [#4](https://github.com/DanianeSouza/Projeto_PWAFE/issues/4) [#21](https://github.com/DanianeSouza/Projeto_PWAFE/issues/21) | UC04 | T01, T02, rotas, T04 (efeito com [id]) |
+| Diogo Santos | 2025001 | Dados da API e listagem | [#5](https://github.com/DanianeSouza/Projeto_PWAFE/issues/5) [#6](https://github.com/DanianeSouza/Projeto_PWAFE/issues/6) [#7](https://github.com/DanianeSouza/Projeto_PWAFE/issues/7) [#8](https://github.com/DanianeSouza/Projeto_PWAFE/issues/8) [#18](https://github.com/DanianeSouza/Projeto_PWAFE/issues/18) | UC01, UC09 | T04, PL04 |
+| Daniel Souza | 2025057 | Pesquisa, filtro e ordenação | [#9](https://github.com/DanianeSouza/Projeto_PWAFE/issues/9) [#10](https://github.com/DanianeSouza/Projeto_PWAFE/issues/10) [#11](https://github.com/DanianeSouza/Projeto_PWAFE/issues/11) [#12](https://github.com/DanianeSouza/Projeto_PWAFE/issues/12) [#19](https://github.com/DanianeSouza/Projeto_PWAFE/issues/19) | UC02, UC03 | T03, PL03 (ex. 6) |
+| Guilherme Gomes | 2025132 | Lista pessoal e formulário | [#13](https://github.com/DanianeSouza/Projeto_PWAFE/issues/13) [#14](https://github.com/DanianeSouza/Projeto_PWAFE/issues/14) [#15](https://github.com/DanianeSouza/Projeto_PWAFE/issues/15) [#16](https://github.com/DanianeSouza/Projeto_PWAFE/issues/16) [#20](https://github.com/DanianeSouza/Projeto_PWAFE/issues/20) | UC05 a UC08 | T03, PL03 (ex. 1 a 4) |
+
+Os extras (#18 a #21) não são pedidos no enunciado: tornam a aplicação mais divertida e usam a mesma matéria das aulas.
 
 O card [#17](https://github.com/DanianeSouza/Projeto_PWAFE/issues/17) (revisão final) é de todos. Na apresentação de 18/12, cada pessoa mostra e explica a sua parte.
 
@@ -28,6 +30,20 @@ O card [#17](https://github.com/DanianeSouza/Projeto_PWAFE/issues/17) (revisão 
 | 16/12 | Card #17: build final, README e ensaio da apresentação |
 | **17/12, 23:59** | **Entrega**: ligação ao repositório no Google Classroom |
 | **18/12, à tarde** | **Apresentação**: 10 minutos, com a aplicação a funcionar |
+
+## Ordem de integração
+
+Cada parte é feita por cima da anterior. Quem vem a seguir só começa depois de o pull request anterior estar no `main`.
+
+| Ordem | Quem | O quê |
+|---|---|---|
+| 1 | Daniane | Tema visual (letras, cores, sombras), layout e página 404 |
+| 2 | Diogo | `api.ts`, listagem, cartões e "Mostrar mais" |
+| 3 | Daniel | Pesquisa, filtro, ordenação e "Os Mais Procurados" |
+| 4 | Guilherme | Lista pessoal, notas, nível de perigo e estatísticas |
+| 5 | Daniane | Contador no menu, detalhe com cartaz, "Lançar a bússola" e README |
+
+Depois da aprovação de um colega no pull request, **é o próprio autor** que faz o merge (*Create a merge commit*) e apaga o ramo.
 
 ## Dependências entre cards
 
@@ -53,6 +69,10 @@ flowchart LR
     C12 --> C17
     C15 --> C17
     C16 --> C17
+    C6 --> C18["#18 Mostrar mais"]
+    C11 --> C19["#19 Mais procurados"]
+    C15 --> C20["#20 Perigo e estatísticas"]
+    C3 --> C21["#21 Bússola"]
     C4["#4 README"] --> C17
 ```
 
@@ -299,6 +319,64 @@ FormularioNota com 3 campos (personagem, classificação 1–5, comentário), va
 - [ ] Formulário limpo depois de guardar
 - [ ] Confirmação visível ('Nota guardada!')
 - [ ] Estado actualizado de forma imutável
+
+### Extras
+
+#### [#18](https://github.com/DanianeSouza/Projeto_PWAFE/issues/18) · Mostrar mais (Diogo Santos)
+
+- **Ramo:** `feat/18-mostrar-mais`
+- **Etiqueta:** `interface`
+- **Prazo:** 11/12
+- **Depende de:** #6
+
+A listagem mostra 24 personagens de cada vez e um botão "Mostrar mais 24" com `slice`.
+
+**Critérios de aceitação:**
+- [ ] Quantidade visível guardada em useState
+- [ ] Texto "A mostrar X de Y"
+- [ ] O botão desaparece quando já se vê tudo
+
+#### [#19](https://github.com/DanianeSouza/Projeto_PWAFE/issues/19) · Pódio "Os Mais Procurados" (Daniel Souza)
+
+- **Ramo:** `feat/19-mais-procurados`
+- **Etiqueta:** `interface`
+- **Prazo:** 13/12
+- **Depende de:** #6
+
+As três maiores recompensas num pódio, calculadas com `toSorted` e `slice` (sem alterar a lista original).
+
+**Critérios de aceitação:**
+- [ ] Função pura maisProcurados(lista, quantidade)
+- [ ] Cada lugar leva ao detalhe
+- [ ] Personagens sem recompensa contam como 0
+
+#### [#20](https://github.com/DanianeSouza/Projeto_PWAFE/issues/20) · Nível de perigo e estatísticas da tripulação (Guilherme Gomes)
+
+- **Ramo:** `feat/20-perigo`
+- **Etiqueta:** `lista-pessoal`
+- **Prazo:** 14/12
+- **Depende de:** #15
+
+Barra de perigo em cada cartão, calculada a partir da recompensa, e três números na "A minha lista": recompensa total, mais procurado e quantos estão vivos.
+
+**Critérios de aceitação:**
+- [ ] Valores derivados, nunca em useState
+- [ ] Barra com texto acessível (aria-label)
+- [ ] Estatísticas atualizam ao adicionar e remover
+
+#### [#21](https://github.com/DanianeSouza/Projeto_PWAFE/issues/21) · Lançar a bússola e cartaz "Procurado" (Daniane Souza)
+
+- **Ramo:** `feat/21-bussola`
+- **Etiqueta:** `api`
+- **Prazo:** 15/12
+- **Depende de:** #3
+
+Botão no menu que abre uma personagem ao acaso (rota `/aleatoria`, `useNavigate` com `replace`) e cartaz "Procurado" no detalhe.
+
+**Critérios de aceitação:**
+- [ ] Sorteio com Math.random sobre a lista da API
+- [ ] O botão "voltar" do browser não repete o sorteio
+- [ ] Erro legível se a API falhar
 
 ### Todos
 
