@@ -1,0 +1,266 @@
+[
+ {
+  "n": 1,
+  "titulo": "Projeto base: Vite, React 19, TypeScript, Tailwind v4 e React Router",
+  "resp": "Daniane Souza",
+  "ramo": "feat/01-projeto-base",
+  "label": "estrutura",
+  "prazo": "07/12",
+  "desc": "Criar o projeto como na T01/PL01, com a estrutura de pastas da T02 (components, pages, services, types.ts) e as rotas.",
+  "aceite": [
+   "npm run dev arranca sem erros",
+   "Tailwind v4 com plugin no vite.config.ts e @import no index.css",
+   "Rotas /, /personagens/:id, /minha-lista e * (404)",
+   "types.ts com Personagem, FrutaDoDiabo, EstadoPersonagem, FiltroEstado e NotaPessoal (One Piece)",
+   "npm run build sem erros"
+  ]
+ },
+ {
+  "n": 2,
+  "titulo": "Layout e cabeçalho com navegação responsiva",
+  "resp": "Daniane Souza",
+  "ramo": "feat/02-layout",
+  "label": "estrutura",
+  "prazo": "09/12",
+  "desc": "Layout comum (cabeçalho, conteúdo, rodapé) com NavLink a destacar a rota activa e o número de favoritos no menu.",
+  "aceite": [
+   "NavLink destaca a página actual",
+   "Cabeçalho mostra o total de favoritos (recebido por props)",
+   "Legível a 375 px e em computador",
+   "Cores e espaçamentos iguais ao design do Figma"
+  ]
+ },
+ {
+  "n": 3,
+  "titulo": "Página de detalhe da personagem (por id)",
+  "resp": "Daniane Souza",
+  "ramo": "feat/03-detalhe",
+  "label": "api",
+  "prazo": "12/12",
+  "dep": "#5",
+  "desc": "Ler o id com useParams, pedir a personagem com obterPersonagem(id) num useEffect com [id] e mostrar a ficha completa: avatar, estado, cargo, idade, altura, recompensa, tripulação e fruta do diabo.",
+  "aceite": [
+   "Os três estados: a carregar, erro e dados",
+   "Erro legível no ecrã (ex.: id inexistente)",
+   "AbortController no efeito com [id] (T04)",
+   "Fruta do diabo só aparece se existir",
+   "Botão de favorito (componente do card #14)",
+   "Ligação para voltar à listagem"
+  ]
+ },
+ {
+  "n": 4,
+  "titulo": "Página 404, README final e declaração de IA",
+  "resp": "Daniane Souza",
+  "ramo": "docs/04-readme",
+  "label": "documentação",
+  "prazo": "16/12",
+  "desc": "Completar o README com tudo o que o enunciado pede (secção D.6 e I).",
+  "aceite": [
+   "Tema, API, elementos e responsabilidades",
+   "Instruções de execução",
+   "Lista de funcionalidades concluídas",
+   "Declaração do uso de IA, por partes",
+   "Página 404 com ligação para o início"
+  ]
+ },
+ {
+  "n": 5,
+  "titulo": "Camada de serviço: src/services/api.ts",
+  "resp": "Diogo Santos",
+  "ramo": "feat/05-servico-api",
+  "label": "api",
+  "prazo": "09/12",
+  "desc": "Implementar obterPersonagens e obterPersonagem para a api-onepiece.com, como na PL04 (parte B), convertendo o formato da API para o nosso tipo Personagem.",
+  "aceite": [
+   "URL_BASE só existe neste ficheiro",
+   "Tipo PersonagemDaApi + função paraPersonagem",
+   "paraEstado arruma 'vivant', 'living', 'alive', 'dead', 'deceased'... em vivo/morto/desconhecido",
+   "paraRecompensa converte '3.000.000.000' em número (ou null)",
+   "Verifica resposta.ok e lança Error com o código",
+   "Recebe AbortSignal; sem any"
+  ]
+ },
+ {
+  "n": 6,
+  "titulo": "Listagem com useEffect e os três estados",
+  "resp": "Diogo Santos",
+  "ramo": "feat/06-listagem",
+  "label": "api",
+  "prazo": "10/12",
+  "dep": "#5",
+  "desc": "Na ListagemPage, obter as personagens com useEffect + obterPersonagens e tratar a carregar, erro e dados.",
+  "aceite": [
+   "useEffect com array de dependências correcto",
+   "try/catch/finally; setACarregar(false) no finally",
+   "Mensagem de erro no ecrã (não só na consola)",
+   "Testado com endereço errado e com Slow 3G"
+  ]
+ },
+ {
+  "n": 7,
+  "titulo": "Componentes CartaoPersonagem, GrelhaPersonagens, Avatar, Recompensa, Carregamento e MensagemErro",
+  "resp": "Diogo Santos",
+  "ramo": "feat/07-cartoes",
+  "label": "interface",
+  "prazo": "11/12",
+  "desc": "Componentes reutilizáveis com props tipadas. A API não tem fotografias: o Avatar mostra as iniciais do nome. A Recompensa formata os berries (como o Preco da PL02).",
+  "aceite": [
+   "Props tipadas (NomeProps)",
+   "Cartão leva ao detalhe (Link)",
+   "Grelha: 1 coluna no telemóvel, 2 em sm:, 3–4 em lg:",
+   "Avatar com aria-label/texto acessível",
+   "Recompensa: '฿ 3.000.000.000' ou 'Sem recompensa'",
+   "Nenhum componente com mais de 200 linhas"
+  ]
+ },
+ {
+  "n": 8,
+  "titulo": "Componente Etiqueta com variantes por estado",
+  "resp": "Diogo Santos",
+  "ramo": "feat/08-etiqueta",
+  "label": "interface",
+  "prazo": "11/12",
+  "desc": "Etiqueta (badge) com variante opcional, como na PL02: vivo verde, morto vermelho, desconhecido cinzento.",
+  "aceite": [
+   "variante opcional com valor por omissão",
+   "Usada no cartão e no detalhe",
+   "Contraste legível"
+  ]
+ },
+ {
+  "n": 9,
+  "titulo": "Campo de pesquisa por nome (input controlado)",
+  "resp": "Daniel Souza",
+  "ramo": "feat/09-pesquisa",
+  "label": "pesquisa-filtro",
+  "prazo": "10/12",
+  "desc": "Componente BarraPesquisa com value + onChange; o estado vive na ListagemPage e desce por props.",
+  "aceite": [
+   "Input controlado (value e onChange)",
+   "label associado ao campo",
+   "Pesquisa sem distinguir maiúsculas/minúsculas"
+  ]
+ },
+ {
+  "n": 10,
+  "titulo": "Filtro por estado da personagem",
+  "resp": "Daniel Souza",
+  "ramo": "feat/10-filtro",
+  "label": "pesquisa-filtro",
+  "prazo": "11/12",
+  "desc": "Componente FiltroEstados (botões ou select) com o tipo fechado FiltroEstado ('todos' | 'vivo' | 'morto' | 'desconhecido').",
+  "aceite": [
+   "Opção activa destacada",
+   "Tipo fechado, sem strings soltas",
+   "Acessível por teclado"
+  ]
+ },
+ {
+  "n": 11,
+  "titulo": "Pesquisa e filtro em conjunto, contador e mensagem sem resultados",
+  "resp": "Daniel Souza",
+  "ramo": "feat/11-combinar",
+  "label": "pesquisa-filtro",
+  "prazo": "12/12",
+  "dep": "#6, #9, #10",
+  "desc": "Calcular a lista visível com dois filter encadeados (PL03 ex. 6). O contador é calculado, nunca useState.",
+  "aceite": [
+   "Aplicar um não anula o outro",
+   "Mostra 'X de Y personagens'",
+   "Mensagem própria quando nada corresponde",
+   "Nenhum contador em useState"
+  ]
+ },
+ {
+  "n": 12,
+  "titulo": "Ordenar por nome e limpar filtros",
+  "resp": "Daniel Souza",
+  "ramo": "feat/12-ordenar",
+  "label": "pesquisa-filtro",
+  "prazo": "13/12",
+  "desc": "Botão para ordenar A–Z / Z–A sem alterar o array original (toSorted ou [...lista].sort) e botão para limpar pesquisa e filtro.",
+  "aceite": [
+   "Ordenação não altera o estado original",
+   "Limpar repõe pesquisa vazia e filtro 'todos'"
+  ]
+ },
+ {
+  "n": 13,
+  "titulo": "Estado da lista pessoal no App (lifting state)",
+  "resp": "Guilherme Gomes",
+  "ramo": "feat/13-estado-lista",
+  "label": "lista-pessoal",
+  "prazo": "10/12",
+  "desc": "useState de favoritos e notas no App; funções adicionar/remover passadas às páginas por props. Sem Context API.",
+  "aceite": [
+   "Adicionar com spread, remover com filter (nunca push)",
+   "Não deixa repetir a mesma personagem",
+   "Funções passadas por props às três páginas"
+  ]
+ },
+ {
+  "n": 14,
+  "titulo": "Botão de favorito (adicionar/remover)",
+  "resp": "Guilherme Gomes",
+  "ramo": "feat/14-botao-favorito",
+  "label": "lista-pessoal",
+  "prazo": "11/12",
+  "dep": "#13",
+  "desc": "BotaoFavorito reutilizável, usado no CartaoPersonagem e no detalhe; o texto muda conforme está ou não na lista.",
+  "aceite": [
+   "onClick recebe a função, não a chamada",
+   "Texto 'Adicionar à lista' / 'Remover da lista'",
+   "aria-pressed indica o estado"
+  ]
+ },
+ {
+  "n": 15,
+  "titulo": "Página A minha lista",
+  "resp": "Guilherme Gomes",
+  "ramo": "feat/15-minha-lista",
+  "label": "lista-pessoal",
+  "prazo": "12/12",
+  "dep": "#7, #13",
+  "desc": "Mostrar os favoritos com a grelha de cartões, remover, contador e mensagem quando a lista está vazia.",
+  "aceite": [
+   "Mensagem e ligação para a listagem quando vazia",
+   "Contador calculado",
+   "Remover actualiza o ecrã e o menu"
+  ]
+ },
+ {
+  "n": 16,
+  "titulo": "Formulário controlado de nota pessoal",
+  "resp": "Guilherme Gomes",
+  "ramo": "feat/16-formulario",
+  "label": "lista-pessoal",
+  "prazo": "13/12",
+  "dep": "#13",
+  "desc": "FormularioNota com 3 campos (personagem, classificação 1–5, comentário), validação e lista das notas guardadas.",
+  "aceite": [
+   "Campos controlados com label",
+   "preventDefault no onSubmit",
+   "Validação com mensagem junto ao campo",
+   "Formulário limpo depois de guardar",
+   "Confirmação visível ('Nota guardada!')",
+   "Estado actualizado de forma imutável"
+  ]
+ },
+ {
+  "n": 17,
+  "titulo": "Revisão final: build, responsivo e acessibilidade",
+  "resp": "Todos",
+  "ramo": "chore/17-revisao-final",
+  "label": "revisão",
+  "prazo": "16/12",
+  "desc": "Cada pessoa revê as suas partes e testa a aplicação inteira antes da entrega de 17/12.",
+  "aceite": [
+   "npm run build sem erros",
+   "Consola sem avisos (keys, inputs)",
+   "Testado a 375 px e em computador",
+   "Sem any e nenhum componente com mais de 200 linhas",
+   "Ensaio da apresentação: cada um mostra e explica a sua parte"
+  ]
+ }
+]
