@@ -1,127 +1,145 @@
-# Prompt para o Figma
+# Prompts para o Figma
 
-Para colar no Figma (Figma Make ou First Draft). O estilo parte do que o professor usou nas aulas e nas fichas: fundo `slate-50`, cartões brancos `rounded-2xl` com sombra suave, etiquetas em pílula (`rounded-full`), botão activo `slate-800` e grelhas `grid-cols-1 sm:grid-cols-2`. Por cima dessa base vai um toque náutico discreto, para lembrar One Piece sem copiar nada da série. Assim, o design passa directamente para classes do Tailwind v4.
+Para colar no Figma Make, **por esta ordem**: primeiro o estilo e os componentes, depois os ecrãs.
 
-> A API não tem fotografias das personagens. Por isso, o design usa **avatares com as iniciais do nome**. Não se desenham personagens da série: além de serem obra protegida, o código não as teria para mostrar.
+O tema é pirata e marítimo, com as cores de One Piece: mar azul, vermelho, amarelo palha e pergaminho. As ilustrações são originais: navios, mapas do tesouro, cartazes de "procurado", ondas e bússolas. **Não se usam personagens, bandeiras nem logótipos da série**, porque são obra protegida, **nem emojis**.
 
----
+A API não tem fotografias: as personagens aparecem como **avatares com iniciais** dentro de um medalhão.
+
+Fontes do Google Fonts: **Pirata One** para os títulos, **Bangers** para números e recompensas e **Nunito** para o texto. No código entram com um `<link>` no `index.html` e um `@theme` no `index.css`. As ilustrações exportam-se do Figma como SVG para `src/assets/` e usam-se com `<img alt="...">`.
+
+## Prompt 1 · Estilo e componentes
 
 ```text
-Cria o design de uma aplicação web responsiva chamada "Enciclopédia One Piece".
-É um trabalho académico em React + Tailwind CSS v4. Usa APENAS valores da paleta e da
-escala padrão do Tailwind e dá às cores e estilos os nomes do Tailwind
-(ex.: slate-50, sky-700, rounded-2xl, shadow-sm). Interface em português de Portugal.
-Não desenhes personagens, logótipos nem arte da série One Piece: o tema é só sugerido
-por pormenores náuticos (bússola, ondas, mapa, papel de recompensa).
+Cria o sistema visual de uma aplicação web chamada "Enciclopédia One Piece": uma enciclopédia
+de personagens de piratas, divertida, colorida e com muita personalidade, como um diário de
+bordo ilustrado. É um trabalho académico em React + Tailwind CSS v4: usa a paleta e a escala
+do Tailwind e dá às cores e estilos os nomes do Tailwind. Interface em português de Portugal.
 
-DADOS DE CADA PERSONAGEM (é isto que a API devolve e que o ecrã pode mostrar)
-- nome (ex.: "Monkey D Luffy", "Roronoa Zoro", "Nami")
-- estado: Vivo, Morto ou Desconhecido
-- cargo (ex.: "Captain", "Swordsman", "Navigator"), pode faltar
-- idade (ex.: "19 anos") e altura (ex.: "174cm"), podem faltar
-- recompensa em berries (ex.: ฿ 3.000.000.000), pode não ter
-- tripulação (ex.: "The Chapeau de Paille crew"), pode faltar
-- fruta do diabo, opcional: nome (ex.: "Gomu Gomu no Mi"), tipo (Paramecia, Zoan, Logia)
-  e uma descrição de 1 a 3 frases
-NÃO há fotografias: cada personagem é representada por um AVATAR com as iniciais.
+REGRAS IMPORTANTES
+- Não desenhes personagens, bandeiras, logótipos nem qualquer arte oficial da série.
+- NÃO uses emojis em lado nenhum. Todos os ícones são desenhados à medida, no mesmo estilo
+  (traço grosso de 2,5 px, cantos arredondados, ligeiramente irregular, como desenhado à mão).
+- Ilustrações originais de temática pirata e marítima: navio à vela visto de lado, ondas,
+  bússola, mapa do tesouro com um X e um caminho tracejado, âncora, baú, gaivotas, pergaminho,
+  luneta, ilha com palmeira, nuvens arredondadas.
 
-ESTILO
-- Limpo, claro e profissional, com um ar de "diário de bordo".
-- Fundo da página: slate-50. Superfícies: branco, rounded-2xl, shadow-sm,
-  borda slate-200 quando for preciso separar.
-- Texto: títulos slate-900 (bold), corpo slate-800, secundário slate-500.
-- Cor principal: sky-700 (mar) para ligações, foco e acções secundárias; sky-100 para fundos.
-- Cor de destaque: amber-500/amber-100 (ouro, recompensas) usada com moderação.
-- Botão primário e navegação activa: fundo slate-800, texto branco, rounded-full.
-- Botões secundários: fundo slate-100, texto slate-700, rounded-full.
-- Botão de perigo (remover): texto red-700, fundo red-50.
-- Etiquetas de estado (pílulas rounded-full, px-3 py-1, text-xs semibold):
-  Vivo = emerald-100/emerald-700, Morto = red-100/red-700, Desconhecido = slate-100/slate-600.
-  Etiqueta de tipo de fruta: Paramecia = violet-100/violet-700, Zoan = amber-100/amber-800,
-  Logia = sky-100/sky-700.
-- Avatar: círculo (rounded-full) com as 2 iniciais em branco, bold; a cor de fundo vem de
-  uma lista fixa (sky-600, emerald-600, amber-600, rose-600, violet-600, teal-600)
-  escolhida pelo id da personagem. Tamanhos: pequeno 56 px (cartão), grande 128 px (detalhe).
-- Recompensa: texto com o símbolo ฿, fonte tabular, amber-700, bold; se não houver,
-  "Sem recompensa" em slate-400.
-- Tipografia: Inter (sans-serif do sistema). Escala: text-3xl títulos de página,
-  text-lg títulos de secção, text-base corpo, text-sm metadados.
-- Espaçamentos na escala de 4 px (p-4, p-6, gap-4, gap-6). Contentor máximo max-w-6xl.
-- Acessibilidade: contraste AA, foco visível (anel sky-500), rótulos visíveis em todos os campos.
-- Pormenor temático: uma faixa fina com ondas (SVG simples, sky-100) por baixo do cabeçalho,
-  e um ícone de bússola ao lado do título. Nada mais.
+PALETA (inspirada nas cores de One Piece)
+- Mar: sky-500, sky-700, cyan-400 (espuma) e blue-950 (mar profundo, rodapé)
+- Vermelho pirata: red-600 (acção principal, destaques) e red-700 (hover)
+- Amarelo palha/ouro: amber-400 (destaques, recompensas), yellow-300 (brilhos)
+- Pergaminho: amber-50 e orange-50 (fundos de cartões e cartazes), stone-800 (texto)
+- Estados: Vivo emerald-500/emerald-100, Morto red-600/red-100, Desconhecido stone-500/stone-200
+- Tipos de fruta do diabo: Paramecia violet-600/violet-100, Zoan orange-600/orange-100,
+  Logia cyan-600/cyan-100
 
-ECRÃS (cria cada um em Desktop 1440 px e Mobile 375 px)
+TIPOGRAFIA (Google Fonts)
+- Títulos: "Pirata One" (ou "Bangers" para números e recompensas), grande e com personalidade
+- Texto: "Nunito", arredondada e legível
+- Recompensas: "Bangers", com números tabulares
 
-1. Listagem (rota "/")
-   - Cabeçalho branco com borda inferior: à esquerda o ícone de bússola e
-     "Enciclopédia One Piece"; à direita a navegação em pílulas "Personagens" (activa)
-     e "A minha lista (3)". No telemóvel o título fica por cima da navegação.
-   - Título "Personagens" e, por baixo, "24 de 786 personagens".
-   - Barra de ferramentas num cartão branco: campo de pesquisa com rótulo
-     "Pesquisar por nome" e ícone de lupa; botões-filtro em pílula
-     "Todos" (activo), "Vivo", "Morto", "Desconhecido"; botão "Ordenar A–Z"
-     e ligação "Limpar filtros". No telemóvel tudo empilha em coluna.
-   - Grelha de cartões: 1 coluna no telemóvel, 2 em tablet, 4 em desktop.
-     Cartão (branco, rounded-2xl): avatar pequeno à esquerda; à direita o nome (semibold)
-     e o cargo (slate-500); por baixo a etiqueta de estado, a tripulação (text-sm,
-     uma linha com reticências) e a recompensa. Botão de ícone "Adicionar à lista"
-     (estrela ou âncora; versão activa preenchida, "Na lista"). O cartão inteiro é
-     clicável (hover: shadow-md e borda sky-200).
-   - Variantes deste ecrã, como frames separadas:
-     a) A carregar: 8 cartões esqueleto (skeleton) em slate-200 e o texto
-        "A carregar personagens…".
-     b) Erro: caixa red-100 com texto red-800 "Não foi possível obter os dados.
-        Erro no pedido: 500" e botão "Tentar outra vez".
-     c) Sem resultados: ícone de bússola em slate-300, "Nenhuma personagem
-        corresponde à pesquisa" e ligação "Limpar filtros".
+ESTILO DOS ELEMENTOS
+- Cartões com fundo pergaminho (amber-50), borda stone-800 de 2 px, rounded-2xl e
+  sombra "deslocada" sólida (4 px para baixo e para a direita, stone-800), estilo autocolante.
+- Hover dos cartões: sobem 2 px e a sombra cresce.
+- Botões em forma de pílula com a mesma borda e sombra sólida; o primário é red-600 com
+  texto branco; o secundário é amber-400 com texto stone-900.
+- Pormenores: textura leve de papel nos fundos de pergaminho; padrão de pontos (meio-tom)
+  muito subtil nos cabeçalhos de secção, como numa página de manga.
+- Etiquetas em pílula com borda de 2 px.
+- Acessibilidade: contraste AA em todo o texto, foco visível (anel cyan-400 de 3 px),
+  rótulos visíveis em todos os campos.
 
-2. Detalhe (rota "/personagens/:id")
-   - Ligação "← Voltar à listagem" em sky-700.
-   - Cartão grande em duas colunas (no telemóvel uma só):
-     à esquerda, um "cartaz de recompensa" estilizado e genérico: fundo amber-50,
-     borda amber-200, avatar grande, o nome em maiúsculas e a recompensa em destaque;
-     à direita, o nome em text-3xl, a etiqueta de estado e uma lista de definições
-     (Cargo, Idade, Altura, Tripulação).
-   - Secção "Fruta do diabo" (só existe se a personagem tiver): nome, etiqueta do tipo
-     e descrição. Variante sem fruta: a secção não aparece.
-   - Botão primário "Adicionar à minha lista" / estado alternativo "Remover da minha lista".
-   - Variantes: a carregar (esqueleto) e erro ("Esta personagem não existe.").
+COMPONENTES (com variantes)
+- Cabecalho: céu sky-500 com nuvens desenhadas, título "Enciclopédia One Piece" em
+  Pirata One branco com contorno stone-900, navio pequeno a navegar sobre ondas na base;
+  navegação em pílulas "Personagens" e "A minha lista (3)" (activa: red-600).
+- Rodape: mar profundo blue-950 com ondas no topo e texto pequeno.
+- Avatar: medalhão circular com moldura de corda (anel amber-400 com traços), 2 iniciais
+  em Bangers sobre uma de 6 cores (sky-600, red-600, amber-500, emerald-600, violet-600,
+  orange-600). Tamanhos 64 px e 160 px.
+- CartazProcurado: cartaz de recompensa genérico em pergaminho envelhecido com bordas
+  irregulares, a palavra "PROCURADO" no topo, o avatar grande no meio, o nome em maiúsculas
+  e a recompensa "฿ 3.000.000.000" em Bangers red-700. Variante "Sem recompensa".
+- CartaoPersonagem: avatar, nome, cargo, etiqueta de estado, tripulação (uma linha) e
+  recompensa; botão-âncora para adicionar à lista (vazio / preenchido "Na lista").
+- Etiqueta (vivo, morto, desconhecido, paramecia, zoan, logia)
+- BarraPesquisa: campo com ícone de luneta; estados vazio, foco e preenchido.
+- FiltroEstados: 4 pílulas "Todos", "Vivo", "Morto", "Desconhecido".
+- Botao (primário, secundário, perigo; normal, hover, desactivado)
+- Classificacao: 5 estrelas desenhadas (0 a 5 preenchidas a amber-400)
+- CampoFormulario (normal, foco, erro), Confirmacao (faixa emerald com ícone de âncora)
+- Carregamento: navio a balançar sobre ondas + "A içar as velas…"
+- MensagemErro: garrafa com mensagem dentro + texto do erro
+- MensagemVazia: mapa do tesouro sem X + texto
 
-3. A minha lista (rota "/minha-lista")
-   - Título "A minha lista" e resumo "3 personagens · 2 notas".
-   - Secção "Favoritos": a mesma grelha de cartões, com botão "Remover" em cada um.
-     Estado vazio: ícone de âncora, "Ainda não acrescentaste personagens" e
-     botão "Ver personagens".
-   - Secção "Nova nota pessoal" (formulário num cartão branco):
-     select "Personagem" (só as da lista), grupo de classificação de 1 a 5 (estrelas),
-     textarea "Comentário" com contador "0/200" e ajuda "Mínimo 10 caracteres",
-     botão primário "Guardar nota".
-     Mostra o estado de erro de validação (borda red-500 e mensagem red-700 por baixo
-     do campo) e a confirmação (faixa emerald-100/emerald-800 "Nota guardada!").
-   - Secção "As minhas notas": cartões com avatar pequeno, nome, estrelas, comentário,
-     data e botão "Remover".
+Organiza o ficheiro em páginas: "Estilos" (cores, tipografia, sombras, ícones),
+"Ilustrações" e "Componentes". Usa Auto Layout em tudo.
+```
 
-4. Página não encontrada (404)
-   - Cartão centrado: bússola grande em slate-300, "404", "Esta rota não está no mapa",
-     texto secundário e botão "Voltar ao início".
+## Prompt 2 · Listagem e detalhe
 
-COMPONENTES (cria como componentes do Figma, com variantes)
-- Cabecalho (desktop/mobile), LigacaoNav (activa/inactiva)
-- Avatar (pequeno/grande; 6 cores)
-- CartaoPersonagem (normal/hover/na lista; com e sem recompensa)
-- Etiqueta (vivo, morto, desconhecido, paramecia, zoan, logia, normal)
-- Recompensa (com valor/sem recompensa)
-- BotaoFavorito (fora da lista/na lista)
-- BarraPesquisa (vazio/preenchido/foco), FiltroEstados (cada opção activa)
-- Botao (primário, secundário, perigo; normal/hover/desactivado)
-- Carregamento (skeleton), MensagemErro, MensagemVazia
-- CampoFormulario (normal/foco/erro), Classificacao (0 a 5 estrelas), Confirmacao
-- Seccao (cartão branco com título), CartazRecompensa
+```text
+Usando o sistema visual e os componentes já criados, desenha estes ecrãs em Desktop 1440 px
+e Mobile 375 px. Sem emojis e sem arte oficial de One Piece.
 
-Organiza o ficheiro em páginas: "Estilos" (cores, tipografia, espaçamentos com os
-nomes do Tailwind), "Componentes" e "Ecrãs". Usa Auto Layout em tudo.
-Usa dados de exemplo realistas (nomes, cargos e recompensas como nos exemplos acima).
+1. LISTAGEM (rota "/")
+- Cabeçalho com céu, nuvens e navio.
+- Faixa de boas-vindas: título "Todos os piratas, marinheiros e lendas" em Pirata One,
+  subtítulo "786 personagens à espera de serem descobertas", e à direita uma ilustração de
+  um mapa do tesouro desenrolado (no telemóvel o mapa fica por baixo, mais pequeno).
+- Barra de ferramentas num cartão de pergaminho: pesquisa "Pesquisar por nome",
+  filtros "Todos / Vivo / Morto / Desconhecido", botão "Ordenar A–Z", ligação
+  "Limpar filtros" e o contador "24 de 786 personagens".
+- Grelha de CartaoPersonagem: 1 coluna no telemóvel, 2 em tablet, 4 em desktop.
+  Dados de exemplo: Monkey D Luffy (Captain, Vivo, ฿ 3.000.000.000), Roronoa Zoro
+  (Swordsman, Vivo, ฿ 1.111.000.000), Nami (Navigator, Vivo, ฿ 366.000.000),
+  Gol D Roger (Captain, Morto, ฿ 5.564.800.000), e outras com e sem recompensa.
+  As personagens aparecem só como avatares com iniciais.
+- Frames extra deste ecrã: "A carregar" (navio a balançar + cartões esqueleto),
+  "Erro" (garrafa com mensagem: "Não foi possível obter os dados. Erro no pedido: 500"
+  + botão "Tentar outra vez"), "Sem resultados" (mapa sem X: "Nenhuma personagem
+  corresponde à pesquisa" + "Limpar filtros").
+- Rodapé de mar profundo.
+
+2. DETALHE (rota "/personagens/:id")
+- Ligação "← Voltar à listagem".
+- Duas colunas (uma no telemóvel): à esquerda o CartazProcurado grande ligeiramente
+  inclinado (-2°) e preso com um prego desenhado; à direita o nome em Pirata One,
+  a etiqueta de estado e uma ficha em pergaminho com Cargo, Idade, Altura e Tripulação,
+  cada linha com um ícone desenhado.
+- Secção "Fruta do diabo" (só quando existe): cartão com o nome
+  (ex.: "Gomu Gomu no Mi"), etiqueta do tipo e a descrição; ilustração genérica de uma
+  fruta estranha e brilhante (não copies a fruta da série). Frame alternativa sem
+  esta secção.
+- Botão primário red-600 "Adicionar à minha lista" / "Remover da minha lista".
+- Frames extra: "A carregar" e "Erro: Esta personagem não existe."
+```
+
+## Prompt 3 · A minha lista e 404
+
+```text
+Usando o mesmo sistema visual e componentes, desenha estes ecrãs em Desktop 1440 px e
+Mobile 375 px. Sem emojis e sem arte oficial de One Piece.
+
+3. A MINHA LISTA (rota "/minha-lista")
+- Título "A minha tripulação" em Pirata One e resumo "3 personagens · 2 notas".
+- Secção "Favoritos": grelha de CartaoPersonagem com botão "Remover" (perigo).
+  Estado vazio: baú fechado desenhado, "Ainda não acrescentaste personagens"
+  e botão "Ir procurar personagens".
+- Secção "Diário de bordo": formulário num cartão de pergaminho com aspecto de
+  página de caderno (linhas finas sky-200):
+  select "Personagem", Classificacao de 1 a 5 estrelas, textarea "Comentário" com
+  contador "0/200" e ajuda "Mínimo 10 caracteres", botão primário "Guardar nota".
+  Frames: estado normal, erro de validação (borda red-600 e mensagem por baixo do
+  campo) e sucesso (Confirmacao "Nota guardada!" com âncora desenhada).
+- Lista "As minhas notas": cada nota é um pequeno pergaminho com avatar, nome,
+  estrelas, comentário, data e botão "Remover".
+
+4. PÁGINA NÃO ENCONTRADA (404)
+- Ilustração grande: navio pequeno perdido num mar com uma bússola a girar.
+- "404" em Bangers enorme, "Esta ilha não está no mapa", texto secundário
+  e botão "Voltar ao porto" que leva ao início.
 ```
 
 ## Correspondência com o código
@@ -129,10 +147,11 @@ Usa dados de exemplo realistas (nomes, cargos e recompensas como nos exemplos ac
 | No Figma | No código | Card |
 |---|---|---|
 | Cabecalho, LigacaoNav | `components/Cabecalho.tsx` | #2 |
-| CartaoPersonagem, Avatar, Recompensa, Carregamento, MensagemErro | `components/*.tsx` | #7 |
+| CartaoPersonagem, Avatar, Recompensa, Carregamento, MensagemErro, MensagemVazia | `components/*.tsx` | #7 |
 | Etiqueta | `components/Etiqueta.tsx` | #8 |
 | BarraPesquisa | `components/BarraPesquisa.tsx` | #9 |
 | FiltroEstados | `components/FiltroEstados.tsx` | #10 |
 | BotaoFavorito | `components/BotaoFavorito.tsx` | #14 |
 | CampoFormulario, Classificacao, Confirmacao | `components/FormularioNota.tsx` | #16 |
-| Detalhe e CartazRecompensa | `pages/DetalhePage.tsx` | #3 |
+| Detalhe e CartazProcurado | `pages/DetalhePage.tsx` | #3 |
+| Ilustrações (navio, mapa, garrafa, bússola, baú) | `src/assets/*.svg` | quem usa |

@@ -25,7 +25,9 @@ Enciclopédia One Piece · PWAFE 2026/27
 
 ## Diagrama de casos de uso
 
-Ficheiro draw.io: [`docs/diagramas/casos-de-uso.drawio`](diagramas/casos-de-uso.drawio) (abrir em https://app.diagrams.net ou com a extensão Draw.io Integration do VS Code).
+![Diagrama de casos de uso](assets/casos-de-uso.png)
+
+Ficheiro editável: [`diagramas/casos-de-uso.drawio`](diagramas/casos-de-uso.drawio). Abrir em https://app.diagrams.net ou com a extensão Draw.io Integration do VS Code.
 
 **Como ler:**
 - Linha contínua: o actor inicia o caso de uso.
