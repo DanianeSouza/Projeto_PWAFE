@@ -2,24 +2,26 @@
 
 Enciclopédia One Piece · PWAFE 2026/27
 
+**Quadro de tarefas:** [GitHub Project "Enciclopédia One Piece"](https://github.com/users/DanianeSouza/projects/5) · **Repositório:** [DanianeSouza/Projeto_PWAFE](https://github.com/DanianeSouza/Projeto_PWAFE)
+
 A avaliação é **individual**: cada pessoa tem de saber **explicar e alterar** o código das suas partes, e o histórico do Git tem de mostrar quem fez o quê. Por isso, cada pessoa tem uma parte inteira e identificável, com 4 cards.
 
 ## Quem faz o quê
 
-| Pessoa | Nº | Parte | Casos de uso | Matéria das aulas |
-|---|---|---|---|---|
-| Daniane Souza | 2025055 | Estrutura, navegação e detalhe | UC04 | T01, T02, rotas, T04 (efeito com [id]) |
-| Diogo Santos | 2025001 | Dados da API e listagem | UC01, UC09 | T04, PL04 |
-| Daniel Souza | 2025057 | Pesquisa, filtro e ordenação | UC02, UC03 | T03, PL03 (ex. 6) |
-| Guilherme Gomes | 2025132 | Lista pessoal e formulário | UC05 a UC08 | T03, PL03 (ex. 1 a 4) |
+| Pessoa | Nº | Parte | Cards | Casos de uso | Matéria das aulas |
+|---|---|---|---|---|---|
+| Daniane Souza | 2025055 | Estrutura, navegação e detalhe | [#1](https://github.com/DanianeSouza/Projeto_PWAFE/issues/1) [#2](https://github.com/DanianeSouza/Projeto_PWAFE/issues/2) [#3](https://github.com/DanianeSouza/Projeto_PWAFE/issues/3) [#4](https://github.com/DanianeSouza/Projeto_PWAFE/issues/4) | UC04 | T01, T02, rotas, T04 (efeito com [id]) |
+| Diogo Santos | 2025001 | Dados da API e listagem | [#5](https://github.com/DanianeSouza/Projeto_PWAFE/issues/5) [#6](https://github.com/DanianeSouza/Projeto_PWAFE/issues/6) [#7](https://github.com/DanianeSouza/Projeto_PWAFE/issues/7) [#8](https://github.com/DanianeSouza/Projeto_PWAFE/issues/8) | UC01, UC09 | T04, PL04 |
+| Daniel Souza | 2025057 | Pesquisa, filtro e ordenação | [#9](https://github.com/DanianeSouza/Projeto_PWAFE/issues/9) [#10](https://github.com/DanianeSouza/Projeto_PWAFE/issues/10) [#11](https://github.com/DanianeSouza/Projeto_PWAFE/issues/11) [#12](https://github.com/DanianeSouza/Projeto_PWAFE/issues/12) | UC02, UC03 | T03, PL03 (ex. 6) |
+| Guilherme Gomes | 2025132 | Lista pessoal e formulário | [#13](https://github.com/DanianeSouza/Projeto_PWAFE/issues/13) [#14](https://github.com/DanianeSouza/Projeto_PWAFE/issues/14) [#15](https://github.com/DanianeSouza/Projeto_PWAFE/issues/15) [#16](https://github.com/DanianeSouza/Projeto_PWAFE/issues/16) | UC05 a UC08 | T03, PL03 (ex. 1 a 4) |
 
-O card #17 (revisão final) é de todos. Na apresentação de 18/12, cada pessoa mostra e explica a sua parte.
+O card [#17](https://github.com/DanianeSouza/Projeto_PWAFE/issues/17) (revisão final) é de todos. Na apresentação de 18/12, cada pessoa mostra e explica a sua parte.
 
 ## Calendário
 
 | Data | Marco |
 |---|---|
-| 05–07/12 | Tema e API confirmados com o professor; projeto base no GitHub; todos fazem `git clone` |
+| 05–07/12 | Tema e API decididos (api-onepiece.com); projeto base no GitHub; todos fazem `git clone` |
 | 07–08/12 | Design no Figma aprovado pelo grupo |
 | 09–13/12 | Desenvolvimento dos cards, com um pull request por card |
 | 14–15/12 | Integração, design responsivo e correcções |
@@ -60,7 +62,7 @@ Para ninguém ficar parado à espera dos outros: os tipos já estão em `src/typ
 
 ### Daniane Souza
 
-#### #1 · Projeto base: Vite, React 19, TypeScript, Tailwind v4 e React Router
+#### [#1](https://github.com/DanianeSouza/Projeto_PWAFE/issues/1) · Projeto base: Vite, React 19, TypeScript, Tailwind v4 e React Router
 
 - **Ramo:** `feat/01-projeto-base`
 - **Etiqueta:** `estrutura`
@@ -75,7 +77,7 @@ Criar o projeto como na T01/PL01, com a estrutura de pastas da T02 (components, 
 - [ ] types.ts com Personagem, FrutaDoDiabo, EstadoPersonagem, FiltroEstado e NotaPessoal (One Piece)
 - [ ] npm run build sem erros
 
-#### #2 · Layout e cabeçalho com navegação responsiva
+#### [#2](https://github.com/DanianeSouza/Projeto_PWAFE/issues/2) · Layout e cabeçalho com navegação responsiva
 
 - **Ramo:** `feat/02-layout`
 - **Etiqueta:** `estrutura`
@@ -89,7 +91,7 @@ Layout comum (cabeçalho, conteúdo, rodapé) com NavLink a destacar a rota acti
 - [ ] Legível a 375 px e em computador
 - [ ] Cores e espaçamentos iguais ao design do Figma
 
-#### #3 · Página de detalhe da personagem (por id)
+#### [#3](https://github.com/DanianeSouza/Projeto_PWAFE/issues/3) · Página de detalhe da personagem (por id)
 
 - **Ramo:** `feat/03-detalhe`
 - **Etiqueta:** `api`
@@ -106,7 +108,7 @@ Ler o id com useParams, pedir a personagem com obterPersonagem(id) num useEffect
 - [ ] Botão de favorito (componente do card #14)
 - [ ] Ligação para voltar à listagem
 
-#### #4 · Página 404, README final e declaração de IA
+#### [#4](https://github.com/DanianeSouza/Projeto_PWAFE/issues/4) · Página 404, README final e declaração de IA
 
 - **Ramo:** `docs/04-readme`
 - **Etiqueta:** `documentação`
@@ -123,7 +125,7 @@ Completar o README com tudo o que o enunciado pede (secção D.6 e I).
 
 ### Diogo Santos
 
-#### #5 · Camada de serviço: src/services/api.ts
+#### [#5](https://github.com/DanianeSouza/Projeto_PWAFE/issues/5) · Camada de serviço: src/services/api.ts
 
 - **Ramo:** `feat/05-servico-api`
 - **Etiqueta:** `api`
@@ -139,7 +141,7 @@ Implementar obterPersonagens e obterPersonagem para a api-onepiece.com, como na 
 - [ ] Verifica resposta.ok e lança Error com o código
 - [ ] Recebe AbortSignal; sem any
 
-#### #6 · Listagem com useEffect e os três estados
+#### [#6](https://github.com/DanianeSouza/Projeto_PWAFE/issues/6) · Listagem com useEffect e os três estados
 
 - **Ramo:** `feat/06-listagem`
 - **Etiqueta:** `api`
@@ -154,7 +156,7 @@ Na ListagemPage, obter as personagens com useEffect + obterPersonagens e tratar 
 - [ ] Mensagem de erro no ecrã (não só na consola)
 - [ ] Testado com endereço errado e com Slow 3G
 
-#### #7 · Componentes CartaoPersonagem, GrelhaPersonagens, Avatar, Recompensa, Carregamento e MensagemErro
+#### [#7](https://github.com/DanianeSouza/Projeto_PWAFE/issues/7) · Componentes CartaoPersonagem, GrelhaPersonagens, Avatar, Recompensa, Carregamento e MensagemErro
 
 - **Ramo:** `feat/07-cartoes`
 - **Etiqueta:** `interface`
@@ -170,7 +172,7 @@ Componentes reutilizáveis com props tipadas. A API não tem fotografias: o Avat
 - [ ] Recompensa: '฿ 3.000.000.000' ou 'Sem recompensa'
 - [ ] Nenhum componente com mais de 200 linhas
 
-#### #8 · Componente Etiqueta com variantes por estado
+#### [#8](https://github.com/DanianeSouza/Projeto_PWAFE/issues/8) · Componente Etiqueta com variantes por estado
 
 - **Ramo:** `feat/08-etiqueta`
 - **Etiqueta:** `interface`
@@ -185,7 +187,7 @@ Etiqueta (badge) com variante opcional, como na PL02: vivo verde, morto vermelho
 
 ### Daniel Souza
 
-#### #9 · Campo de pesquisa por nome (input controlado)
+#### [#9](https://github.com/DanianeSouza/Projeto_PWAFE/issues/9) · Campo de pesquisa por nome (input controlado)
 
 - **Ramo:** `feat/09-pesquisa`
 - **Etiqueta:** `pesquisa-filtro`
@@ -198,7 +200,7 @@ Componente BarraPesquisa com value + onChange; o estado vive na ListagemPage e d
 - [ ] label associado ao campo
 - [ ] Pesquisa sem distinguir maiúsculas/minúsculas
 
-#### #10 · Filtro por estado da personagem
+#### [#10](https://github.com/DanianeSouza/Projeto_PWAFE/issues/10) · Filtro por estado da personagem
 
 - **Ramo:** `feat/10-filtro`
 - **Etiqueta:** `pesquisa-filtro`
@@ -211,7 +213,7 @@ Componente FiltroEstados (botões ou select) com o tipo fechado FiltroEstado ('t
 - [ ] Tipo fechado, sem strings soltas
 - [ ] Acessível por teclado
 
-#### #11 · Pesquisa e filtro em conjunto, contador e mensagem sem resultados
+#### [#11](https://github.com/DanianeSouza/Projeto_PWAFE/issues/11) · Pesquisa e filtro em conjunto, contador e mensagem sem resultados
 
 - **Ramo:** `feat/11-combinar`
 - **Etiqueta:** `pesquisa-filtro`
@@ -226,7 +228,7 @@ Calcular a lista visível com dois filter encadeados (PL03 ex. 6). O contador é
 - [ ] Mensagem própria quando nada corresponde
 - [ ] Nenhum contador em useState
 
-#### #12 · Ordenar por nome e limpar filtros
+#### [#12](https://github.com/DanianeSouza/Projeto_PWAFE/issues/12) · Ordenar por nome e limpar filtros
 
 - **Ramo:** `feat/12-ordenar`
 - **Etiqueta:** `pesquisa-filtro`
@@ -240,7 +242,7 @@ Botão para ordenar A–Z / Z–A sem alterar o array original (toSorted ou [...
 
 ### Guilherme Gomes
 
-#### #13 · Estado da lista pessoal no App (lifting state)
+#### [#13](https://github.com/DanianeSouza/Projeto_PWAFE/issues/13) · Estado da lista pessoal no App (lifting state)
 
 - **Ramo:** `feat/13-estado-lista`
 - **Etiqueta:** `lista-pessoal`
@@ -253,7 +255,7 @@ useState de favoritos e notas no App; funções adicionar/remover passadas às p
 - [ ] Não deixa repetir a mesma personagem
 - [ ] Funções passadas por props às três páginas
 
-#### #14 · Botão de favorito (adicionar/remover)
+#### [#14](https://github.com/DanianeSouza/Projeto_PWAFE/issues/14) · Botão de favorito (adicionar/remover)
 
 - **Ramo:** `feat/14-botao-favorito`
 - **Etiqueta:** `lista-pessoal`
@@ -267,7 +269,7 @@ BotaoFavorito reutilizável, usado no CartaoPersonagem e no detalhe; o texto mud
 - [ ] Texto 'Adicionar à lista' / 'Remover da lista'
 - [ ] aria-pressed indica o estado
 
-#### #15 · Página A minha lista
+#### [#15](https://github.com/DanianeSouza/Projeto_PWAFE/issues/15) · Página A minha lista
 
 - **Ramo:** `feat/15-minha-lista`
 - **Etiqueta:** `lista-pessoal`
@@ -281,7 +283,7 @@ Mostrar os favoritos com a grelha de cartões, remover, contador e mensagem quan
 - [ ] Contador calculado
 - [ ] Remover actualiza o ecrã e o menu
 
-#### #16 · Formulário controlado de nota pessoal
+#### [#16](https://github.com/DanianeSouza/Projeto_PWAFE/issues/16) · Formulário controlado de nota pessoal
 
 - **Ramo:** `feat/16-formulario`
 - **Etiqueta:** `lista-pessoal`
@@ -300,7 +302,7 @@ FormularioNota com 3 campos (personagem, classificação 1–5, comentário), va
 
 ### Todos
 
-#### #17 · Revisão final: build, responsivo e acessibilidade
+#### [#17](https://github.com/DanianeSouza/Projeto_PWAFE/issues/17) · Revisão final: build, responsivo e acessibilidade
 
 - **Ramo:** `chore/17-revisao-final`
 - **Etiqueta:** `revisão`

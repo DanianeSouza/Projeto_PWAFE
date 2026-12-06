@@ -10,7 +10,7 @@ Aplicação web em React que obtém personagens de uma API pública e permite pe
 
 - **Tema:** 4. Enciclopédia de personagens
 - **Universo:** One Piece
-- **Interface de programação:** [api-onepiece.com](https://api-onepiece.com) (pública, sem chave, só de leitura), _a aguardar autorização do docente_. Plano B: `rickandmortyapi.com`
+- **Interface de programação:** [api-onepiece.com](https://api-onepiece.com) (pública, sem chave, só de leitura)
 
 ## Grupo e responsabilidades
 
