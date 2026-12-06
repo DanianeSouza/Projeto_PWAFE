@@ -63,7 +63,7 @@ src/
 docs/
 ├─ assets/       imagens dos diagramas (PNG)
 ├─ diagramas/    diagramas editáveis (draw.io)
-└─ *.md          casos de uso, diagramas, divisão de tarefas, prompts de design
+└─ *.md          casos de uso, diagramas e divisão de tarefas
 ```
 
 ## Rotas
@@ -98,7 +98,6 @@ docs/
 | [Diagrama de classes](docs/diagrama-classes.md) | Tipos do domínio, serviço da API e componentes |
 | [Diagramas de sequência](docs/diagramas-sequencia.md) | Carregar a listagem e guardar uma nota |
 | [Divisão de tarefas](docs/divisao-tarefas.md) | Quem faz o quê, calendário e cards |
-| [Prompts de design](docs/prompt-figma.md) | Prompts usados no Figma |
 | [Como contribuir](CONTRIBUTING.md) | Ramos, commits e pull requests |
 
 ## Utilização de IA
