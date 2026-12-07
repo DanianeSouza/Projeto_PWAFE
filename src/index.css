@@ -1,1 +1,84 @@
 @import "tailwindcss";
+
+/* Tema One Piece (design do Figma).
+   O @theme do Tailwind v4 cria classes novas a partir destas variáveis:
+   --font-pirata  -> font-pirata   (títulos)
+   --font-bangers -> font-bangers  (números e recompensas)
+   --font-sans    -> fonte normal do texto (Nunito) */
+@theme {
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-pirata: "Pirata One", serif;
+  --font-bangers: "Bangers", sans-serif;
+}
+
+/* Sombras "de autocolante": sólidas e deslocadas, sem desfoque.
+   @utility cria uma classe do Tailwind com o nome indicado. */
+@utility sombra-papel {
+  box-shadow: 4px 4px 0 var(--color-stone-800);
+}
+
+@utility sombra-botao {
+  box-shadow: 3px 3px 0 var(--color-stone-800);
+  &:active {
+    box-shadow: 1px 1px 0 var(--color-stone-800);
+  }
+}
+
+@utility sombra-cartaz {
+  box-shadow: 8px 9px 0 rgb(41 37 36 / 0.25);
+}
+
+/* ---- Ambiente náutico (segunda versão do design no Figma) ---- */
+
+/* Títulos de cartaz de aventura: dourados, com contorno e sombra dura. */
+@utility titulo-aventura {
+  color: var(--color-amber-400);
+  -webkit-text-stroke: 1.5px var(--color-stone-800);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--color-stone-800);
+  letter-spacing: 0.02em;
+}
+
+/* Fundo de mapa: linhas tracejadas e círculos muito claros (só CSS, sem imagens). */
+@utility fundo-nautico {
+  background-color: var(--color-sky-50);
+  background-image:
+    repeating-radial-gradient(
+      circle at 88% 12%,
+      transparent 0 24px,
+      rgb(14 165 233 / 0.06) 25px 26px,
+      transparent 27px 48px
+    ),
+    repeating-linear-gradient(
+      24deg,
+      transparent 0 38px,
+      rgb(2 132 199 / 0.07) 39px 41px,
+      transparent 42px 82px
+    );
+  background-attachment: fixed;
+}
+
+/* Tábuas de madeira do pódio: riscas horizontais por cima da cor de fundo. */
+@utility madeira {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.08), transparent),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 22px,
+      rgb(41 37 36 / 0.18) 23px 25px
+    );
+  box-shadow: inset 0 5px 0 rgb(255 255 255 / 0.12);
+}
+
+/* Forma de etiqueta (bico dos dois lados), para o botão "Mostrar mais". */
+@utility forma-etiqueta {
+  clip-path: polygon(10% 0, 100% 0, 93% 50%, 100% 100%, 10% 100%, 0 50%);
+}
+
+/* Foco bem visível em tudo o que se pode usar com o teclado (acessibilidade). */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-sky-700);
+    outline-offset: 3px;
+  }
+}

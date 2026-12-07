@@ -1,39 +1,57 @@
-import { NavLink } from 'react-router'
+import { NavLink } from "react-router";
 
 type LigacaoProps = {
-  para: string
-  texto: string
-}
+  para: string;
+  texto: string;
+};
 
-// O NavLink sabe se a rota está activa: usamos isso para destacar o botão.
+// O NavLink sabe se a rota está ativa: usamos isso para pintar o botão de vermelho.
 function Ligacao({ para, texto }: LigacaoProps) {
   return (
     <NavLink
       to={para}
       end
       className={({ isActive }) =>
-        `rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-          isActive ? 'bg-slate-800 text-white' : 'text-slate-600 hover:bg-slate-100'
+        `rounded-full border-2 border-stone-800 px-5 py-2 text-sm font-extrabold sombra-botao ${
+          isActive
+            ? "bg-red-600 text-white"
+            : "bg-amber-50 text-stone-800 hover:bg-amber-100"
         }`
-      }
-    >
+      }>
       {texto}
     </NavLink>
-  )
+  );
 }
 
 export default function Cabecalho() {
   return (
-    <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
-        <NavLink to="/" className="text-xl font-bold text-slate-900">
-          Enciclopédia de Personagens
+    <header className="border-b-2 border-stone-800 bg-sky-500">
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <NavLink to="/" className="flex items-center gap-3">
+          {/* Bússola desenhada em SVG (aria-hidden: é só decoração). */}
+          <span className="grid h-11 w-11 -rotate-6 place-items-center rounded-full border-2 border-stone-800 bg-amber-400 sombra-botao">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              className="h-6 w-6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" />
+            </svg>
+          </span>
+          <span className="font-pirata text-3xl leading-none text-stone-900">
+            Enciclopédia One Piece
+          </span>
         </NavLink>
-        <nav aria-label="Navegação principal" className="flex gap-2">
+        <nav aria-label="Navegação principal" className="flex flex-wrap gap-2">
           <Ligacao para="/" texto="Personagens" />
           <Ligacao para="/minha-lista" texto="A minha lista" />
         </nav>
       </div>
     </header>
-  )
+  );
 }
