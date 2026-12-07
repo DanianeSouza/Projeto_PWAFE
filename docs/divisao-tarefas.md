@@ -10,12 +10,12 @@ A avaliação é **individual**: cada pessoa tem de saber **explicar e alterar**
 
 | Pessoa | Nº | Parte | Cards | Casos de uso | Matéria das aulas |
 |---|---|---|---|---|---|
-| Daniane Souza | 2025055 | Estrutura, tema, navegação e detalhe | [#1](https://github.com/DanianeSouza/Projeto_PWAFE/issues/1) [#2](https://github.com/DanianeSouza/Projeto_PWAFE/issues/2) [#3](https://github.com/DanianeSouza/Projeto_PWAFE/issues/3) [#4](https://github.com/DanianeSouza/Projeto_PWAFE/issues/4) [#21](https://github.com/DanianeSouza/Projeto_PWAFE/issues/21) | UC04 | T01, T02, rotas, T04 (efeito com [id]) |
-| Diogo Santos | 2025001 | Dados da API e listagem | [#5](https://github.com/DanianeSouza/Projeto_PWAFE/issues/5) [#6](https://github.com/DanianeSouza/Projeto_PWAFE/issues/6) [#7](https://github.com/DanianeSouza/Projeto_PWAFE/issues/7) [#8](https://github.com/DanianeSouza/Projeto_PWAFE/issues/8) [#18](https://github.com/DanianeSouza/Projeto_PWAFE/issues/18) | UC01, UC09 | T04, PL04 |
-| Daniel Souza | 2025057 | Pesquisa, filtro e ordenação | [#9](https://github.com/DanianeSouza/Projeto_PWAFE/issues/9) [#10](https://github.com/DanianeSouza/Projeto_PWAFE/issues/10) [#11](https://github.com/DanianeSouza/Projeto_PWAFE/issues/11) [#12](https://github.com/DanianeSouza/Projeto_PWAFE/issues/12) [#19](https://github.com/DanianeSouza/Projeto_PWAFE/issues/19) | UC02, UC03 | T03, PL03 (ex. 6) |
-| Guilherme Gomes | 2025132 | Lista pessoal e formulário | [#13](https://github.com/DanianeSouza/Projeto_PWAFE/issues/13) [#14](https://github.com/DanianeSouza/Projeto_PWAFE/issues/14) [#15](https://github.com/DanianeSouza/Projeto_PWAFE/issues/15) [#16](https://github.com/DanianeSouza/Projeto_PWAFE/issues/16) [#20](https://github.com/DanianeSouza/Projeto_PWAFE/issues/20) | UC05 a UC08 | T03, PL03 (ex. 1 a 4) |
+| Daniane Souza | 2025055 | Estrutura, tema, navegação e detalhe | [#1](https://github.com/DanianeSouza/Projeto_PWAFE/issues/1) [#2](https://github.com/DanianeSouza/Projeto_PWAFE/issues/2) [#3](https://github.com/DanianeSouza/Projeto_PWAFE/issues/3) [#4](https://github.com/DanianeSouza/Projeto_PWAFE/issues/4) [#23](https://github.com/DanianeSouza/Projeto_PWAFE/issues/23) | UC04 | T01, T02, rotas, T04 (efeito com [id]) |
+| Diogo Santos | 2025001 | Dados da API e listagem | [#5](https://github.com/DanianeSouza/Projeto_PWAFE/issues/5) [#6](https://github.com/DanianeSouza/Projeto_PWAFE/issues/6) [#7](https://github.com/DanianeSouza/Projeto_PWAFE/issues/7) [#8](https://github.com/DanianeSouza/Projeto_PWAFE/issues/8) [#20](https://github.com/DanianeSouza/Projeto_PWAFE/issues/20) | UC01, UC09 | T04, PL04 |
+| Daniel Souza | 2025057 | Pesquisa, filtro e ordenação | [#9](https://github.com/DanianeSouza/Projeto_PWAFE/issues/9) [#10](https://github.com/DanianeSouza/Projeto_PWAFE/issues/10) [#11](https://github.com/DanianeSouza/Projeto_PWAFE/issues/11) [#12](https://github.com/DanianeSouza/Projeto_PWAFE/issues/12) [#21](https://github.com/DanianeSouza/Projeto_PWAFE/issues/21) | UC02, UC03 | T03, PL03 (ex. 6) |
+| Guilherme Gomes | 2025132 | Lista pessoal e formulário | [#13](https://github.com/DanianeSouza/Projeto_PWAFE/issues/13) [#14](https://github.com/DanianeSouza/Projeto_PWAFE/issues/14) [#15](https://github.com/DanianeSouza/Projeto_PWAFE/issues/15) [#16](https://github.com/DanianeSouza/Projeto_PWAFE/issues/16) [#22](https://github.com/DanianeSouza/Projeto_PWAFE/issues/22) | UC05 a UC08 | T03, PL03 (ex. 1 a 4) |
 
-Os extras (#18 a #21) não são pedidos no enunciado: tornam a aplicação mais divertida e usam a mesma matéria das aulas.
+Os extras (#20 a #23) não são pedidos no enunciado: tornam a aplicação mais divertida e usam a mesma matéria das aulas.
 
 O card [#17](https://github.com/DanianeSouza/Projeto_PWAFE/issues/17) (revisão final) é de todos. Na apresentação de 18/12, cada pessoa mostra e explica a sua parte.
 
@@ -69,10 +69,10 @@ flowchart LR
     C12 --> C17
     C15 --> C17
     C16 --> C17
-    C6 --> C18["#18 Mostrar mais"]
-    C11 --> C19["#19 Mais procurados"]
-    C15 --> C20["#20 Perigo e estatísticas"]
-    C3 --> C21["#21 Bússola"]
+    C6 --> C20["#20 Mostrar mais"]
+    C11 --> C21["#21 Mais procurados"]
+    C15 --> C22["#22 Perigo e estatísticas"]
+    C3 --> C23["#23 Bússola"]
     C4["#4 README"] --> C17
 ```
 
@@ -322,9 +322,9 @@ FormularioNota com 3 campos (personagem, classificação 1–5, comentário), va
 
 ### Extras
 
-#### [#18](https://github.com/DanianeSouza/Projeto_PWAFE/issues/18) · Mostrar mais (Diogo Santos)
+#### [#20](https://github.com/DanianeSouza/Projeto_PWAFE/issues/20) · Mostrar mais (Diogo Santos)
 
-- **Ramo:** `feat/18-mostrar-mais`
+- **Ramo:** `feat/20-mostrar-mais`
 - **Etiqueta:** `interface`
 - **Prazo:** 11/12
 - **Depende de:** #6
@@ -336,9 +336,9 @@ A listagem mostra 24 personagens de cada vez e um botão "Mostrar mais 24" com `
 - [ ] Texto "A mostrar X de Y"
 - [ ] O botão desaparece quando já se vê tudo
 
-#### [#19](https://github.com/DanianeSouza/Projeto_PWAFE/issues/19) · Pódio "Os Mais Procurados" (Daniel Souza)
+#### [#21](https://github.com/DanianeSouza/Projeto_PWAFE/issues/21) · Pódio "Os Mais Procurados" (Daniel Souza)
 
-- **Ramo:** `feat/19-mais-procurados`
+- **Ramo:** `feat/21-mais-procurados`
 - **Etiqueta:** `interface`
 - **Prazo:** 13/12
 - **Depende de:** #6
@@ -350,9 +350,9 @@ As três maiores recompensas num pódio, calculadas com `toSorted` e `slice` (se
 - [ ] Cada lugar leva ao detalhe
 - [ ] Personagens sem recompensa contam como 0
 
-#### [#20](https://github.com/DanianeSouza/Projeto_PWAFE/issues/20) · Nível de perigo e estatísticas da tripulação (Guilherme Gomes)
+#### [#22](https://github.com/DanianeSouza/Projeto_PWAFE/issues/22) · Nível de perigo e estatísticas da tripulação (Guilherme Gomes)
 
-- **Ramo:** `feat/20-perigo`
+- **Ramo:** `feat/22-perigo`
 - **Etiqueta:** `lista-pessoal`
 - **Prazo:** 14/12
 - **Depende de:** #15
@@ -364,9 +364,9 @@ Barra de perigo em cada cartão, calculada a partir da recompensa, e três núme
 - [ ] Barra com texto acessível (aria-label)
 - [ ] Estatísticas atualizam ao adicionar e remover
 
-#### [#21](https://github.com/DanianeSouza/Projeto_PWAFE/issues/21) · Lançar a bússola e cartaz "Procurado" (Daniane Souza)
+#### [#23](https://github.com/DanianeSouza/Projeto_PWAFE/issues/23) · Lançar a bússola e cartaz "Procurado" (Daniane Souza)
 
-- **Ramo:** `feat/21-bussola`
+- **Ramo:** `feat/23-bussola`
 - **Etiqueta:** `api`
 - **Prazo:** 15/12
 - **Depende de:** #3
