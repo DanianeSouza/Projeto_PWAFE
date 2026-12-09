@@ -21,3 +21,11 @@ if (ordem === 'original') return lista
 const ordenada = lista.toSorted((a, b) => a.nome.localeCompare(b.nome, 'pt'))
 return ordem === 'az' ? ordenada : ordenada.toReversed()
 }
+// As personagens com as maiores recompensas (card #21).
+// toSorted não altera a lista original; slice fica só com as primeiras.
+// Quem não tem recompensa (null) conta como 0 e fica no fim.
+export function maisProcurados(lista: Personagem[], quantidade: number): Personagem[] {
+return lista
+.toSorted((a, b) => (b.recompensa ?? 0) - (a.recompensa ?? 0))
+.slice(0, quantidade)
+}
