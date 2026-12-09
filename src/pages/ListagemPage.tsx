@@ -4,6 +4,7 @@ import Carregamento from "../components/Carregamento";
 import FiltroEstados from "../components/FiltroEstados";
 import GrelhaPersonagens from "../components/GrelhaPersonagens";
 import MensagemErro from "../components/MensagemErro";
+import MensagemVazia from "../components/MensagemVazia";
 import { obterPersonagens } from "../services/api";
 import type { FiltroEstado, Personagem } from "../types";
 import { filtrarPersonagens } from "../utils/filtrar";
@@ -40,7 +41,6 @@ export default function ListagemPage() {
         if (!controlador.signal.aborted) setACarregar(false);
       }
     }
-
     carregar();
     // Limpeza: cancela o pedido se o ecrã desaparecer antes da resposta.
     return () => controlador.abort();
@@ -86,12 +86,18 @@ sm:p-5"
           {/* aria-live: o leitor de ecrã anuncia o número quando muda. */}
           <p
             aria-live="polite"
-            className="w-fit rounded-full bg-amber-400 px-4 py-2 font
-extrabold text-stone-900"
+            className="w-fit rounded-full bg-amber-400 px-4 py-2 fontextrabold text-stone-900"
           >
             {visiveis.length} de {personagens.length} personagens
           </p>
-          <GrelhaPersonagens personagens={mostradas} />
+          {visiveis.length === 0 ? (
+            <MensagemVazia
+              titulo="Nenhum pirata encontrado"
+              texto="Nenhuma personagem corresponde à pesquisa e ao filtro escolhidos."
+            />
+          ) : (
+            <GrelhaPersonagens personagens={mostradas} />
+          )}
           {haMais && (
             <div className="mt-6 flex flex-col items-center">
               {/* A "corda" de onde pende a etiqueta (só decoração). */}
