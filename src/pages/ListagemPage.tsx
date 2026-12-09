@@ -3,12 +3,14 @@ import BarraPesquisa from "../components/BarraPesquisa";
 import Carregamento from "../components/Carregamento";
 import FiltroEstados from "../components/FiltroEstados";
 import GrelhaPersonagens from "../components/GrelhaPersonagens";
+import MaisProcurados from "../components/MaisProcurados";
 import MensagemErro from "../components/MensagemErro";
 import MensagemVazia from "../components/MensagemVazia";
 import { obterPersonagens } from "../services/api";
 import type { FiltroEstado, Personagem } from "../types";
 import {
   filtrarPersonagens,
+  maisProcurados,
   ordenarPorNome,
   type Ordem,
 } from "../utils/filtrar";
@@ -104,6 +106,8 @@ export default function ListagemPage() {
       {!aCarregar && erro !== "" && <MensagemErro mensagem={erro} />}
       {!aCarregar && erro === "" && (
         <>
+          {/* O pódio usa a lista COMPLETA: não muda com a pesquisa nem com o filtro. */}
+          <MaisProcurados top={maisProcurados(personagens, 3)} />
           <section
             className="rounded-2xl border-2 border-stone-800 bg-white p-4 sombra-papel
 sm:p-5"
