@@ -6,6 +6,7 @@ import GrelhaPersonagens from "../components/GrelhaPersonagens";
 import MensagemErro from "../components/MensagemErro";
 import { obterPersonagens } from "../services/api";
 import type { FiltroEstado, Personagem } from "../types";
+import { filtrarPersonagens } from "../utils/filtrar";
 // Quantos cartões aparecem de cada vez (card #20).
 const POR_PAGINA = 24;
 // Ecrã de listagem (rota "/").
@@ -39,17 +40,14 @@ export default function ListagemPage() {
         if (!controlador.signal.aborted) setACarregar(false);
       }
     }
+
     carregar();
     // Limpeza: cancela o pedido se o ecrã desaparecer antes da resposta.
     return () => controlador.abort();
   }, []);
-  // A lista visível é CALCULADA a cada desenho, nunca guardada em estado (T03).
-  // Comparamos tudo em minúsculas para "luffy" encontrar "Monkey D Luffy".
-  const textoPesquisa = pesquisa.trim().toLowerCase();
-  // Dois filter encadeados: um não anula o outro (PL03, ex. 6).
-  const visiveis = personagens
-    .filter((p) => p.nome.toLowerCase().includes(textoPesquisa))
-    .filter((p) => filtro === "todos" || p.estado === filtro);
+  // A lista visível e o contador são CALCULADOS a cada desenho,
+  // nunca guardados em estado (T03: "não guardes o que podes calcular").
+  const visiveis = filtrarPersonagens(personagens, pesquisa, filtro);
   // slice devolve um array NOVO só com os primeiros "quantos" (não altera o original).
   const mostradas = visiveis.slice(0, quantos);
   const haMais = visiveis.length > quantos;
@@ -85,6 +83,14 @@ sm:p-5"
               <FiltroEstados ativo={filtro} aoEscolher={mudarFiltro} />
             </div>
           </section>
+          {/* aria-live: o leitor de ecrã anuncia o número quando muda. */}
+          <p
+            aria-live="polite"
+            className="w-fit rounded-full bg-amber-400 px-4 py-2 font
+extrabold text-stone-900"
+          >
+            {visiveis.length} de {personagens.length} personagens
+          </p>
           <GrelhaPersonagens personagens={mostradas} />
           {haMais && (
             <div className="mt-6 flex flex-col items-center">
