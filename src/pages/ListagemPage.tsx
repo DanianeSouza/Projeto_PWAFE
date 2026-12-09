@@ -1,75 +1,98 @@
-import { useEffect, useState } from 'react'
-import Carregamento from '../components/Carregamento'
-import GrelhaPersonagens from '../components/GrelhaPersonagens'
-import MensagemErro from '../components/MensagemErro'
-import { obterPersonagens } from '../services/api'
-import type { Personagem } from '../types'
-
+import { useEffect, useState } from "react";
+import BarraPesquisa from "../components/BarraPesquisa";
+import Carregamento from "../components/Carregamento";
+import GrelhaPersonagens from "../components/GrelhaPersonagens";
+import MensagemErro from "../components/MensagemErro";
+import { obterPersonagens } from "../services/api";
+import type { Personagem } from "../types";
+// Quantos cartões aparecem de cada vez (card #20).
+const POR_PAGINA = 24;
+// Ecrã de listagem (rota "/").
 // Dados da API, três estados e "Mostrar mais": Diogo Santos (cards #6 e #20).
-// Pesquisa, filtro e contador: Daniel Souza.
-const POR_PAGINA = 24
-
+// Pesquisa, filtro, contador, ordenação e "Mais procurados": Daniel Souza.
 export default function ListagemPage() {
-  const [personagens, setPersonagens] = useState<Personagem[]>([])
-  const [aCarregar, setACarregar] = useState(true)
-  const [erro, setErro] = useState('')
-  const [quantos, setQuantos] = useState(POR_PAGINA)
-
+  // Os três estados de um pedido (T04).
+  const [personagens, setPersonagens] = useState<Personagem[]>([]);
+  const [aCarregar, setACarregar] = useState(true);
+  const [erro, setErro] = useState("");
+  // Quantos cartões estão visíveis agora. Cada clique em "Mostrar mais" soma 24.
+  const [quantos, setQuantos] = useState(POR_PAGINA);
+  // O que o utilizador escreveu na pesquisa (card #9).
+  const [pesquisa, setPesquisa] = useState("");
+  // Corre quando o ecrã aparece. Array vazio: só uma vez.
+  // (Em desenvolvimento corre duas vezes por causa do StrictMode.)
   useEffect(() => {
-    const controlador = new AbortController()
-
+    const controlador = new AbortController();
     async function carregar() {
       try {
-        const dados = await obterPersonagens(controlador.signal)
-        setPersonagens(dados)
+        // Uma linha: o componente não sabe o endereço nem o formato da API.
+        const dados = await obterPersonagens(controlador.signal);
+        setPersonagens(dados);
       } catch (falha) {
-        if (controlador.signal.aborted) return
-        setErro(falha instanceof Error ? falha.message : 'Erro desconhecido')
+        // Se fomos nós a cancelar, não é um erro para mostrar.
+        if (controlador.signal.aborted) return;
+        setErro(falha instanceof Error ? falha.message : "Erro desconhecido");
       } finally {
-        if (!controlador.signal.aborted) setACarregar(false)
+        if (!controlador.signal.aborted) setACarregar(false);
       }
     }
-
-    void carregar()
-    return () => controlador.abort()
-  }, [])
-
-  const mostradas = personagens.slice(0, quantos)
-  const haMais = personagens.length > quantos
-
+    carregar();
+    // Limpeza: cancela o pedido se o ecrã desaparecer antes da resposta.
+    return () => controlador.abort();
+  }, []);
+  // A lista visível é CALCULADA a cada desenho, nunca guardada em estado (T03).
+  // Comparamos tudo em minúsculas para "luffy" encontrar "Monkey D Luffy".
+  const textoPesquisa = pesquisa.trim().toLowerCase();
+  const visiveis = personagens.filter((p) =>
+    p.nome.toLowerCase().includes(textoPesquisa),
+  );
+  // slice devolve um array NOVO só com os primeiros "quantos" (não altera o original).
+  const mostradas = visiveis.slice(0, quantos);
+  const haMais = visiveis.length > quantos;
+  // Quando a pesquisa muda, voltamos a mostrar só os primeiros 24 resultados.
+  function mudarPesquisa(texto: string) {
+    setPesquisa(texto);
+    setQuantos(POR_PAGINA);
+  }
   return (
     <div className="space-y-8">
       <div>
         <p className="font-bold uppercase tracking-[0.18em] text-sky-700">
           Registos da Grande Rota
         </p>
-        <h1 className="titulo-aventura font-pirata text-5xl leading-none sm:text-7xl">
+        <h1 className="titulo-aventura font-pirata text-5xl leading-none sm:text7xl">
           Personagens
         </h1>
       </div>
-
       {aCarregar && <Carregamento />}
-      {!aCarregar && erro !== '' && <MensagemErro mensagem={erro} />}
-      {!aCarregar && erro === '' && (
+      {!aCarregar && erro !== "" && <MensagemErro mensagem={erro} />}
+      {!aCarregar && erro === "" && (
         <>
+          <section
+            className="rounded-2xl border-2 border-stone-800 bg-white p-4 sombra-papel
+sm:p-5"
+          >
+            <BarraPesquisa valor={pesquisa} aoMudar={mudarPesquisa} />
+          </section>
           <GrelhaPersonagens personagens={mostradas} />
           {haMais && (
             <div className="mt-6 flex flex-col items-center">
+              {/* A "corda" de onde pende a etiqueta (só decoração). */}
               <span aria-hidden="true" className="h-8 w-0.5 bg-amber-900" />
               <button
                 type="button"
                 onClick={() => setQuantos((atual) => atual + POR_PAGINA)}
-                className="forma-etiqueta relative -rotate-2 border-2 border-stone-800 bg-amber-400 px-10 py-4 font-black text-stone-900 transition-transform hover:rotate-0 hover:scale-105"
+                className="forma-etiqueta relative -rotate-2 border-2 border-stone-800 bg-amber400 px-10 py-4 font-black text-stone-900 transition-transform hover:rotate-0 hover:scale-105"
               >
                 Mostrar mais {POR_PAGINA}
               </button>
               <p className="mt-4 text-sm font-extrabold text-stone-600">
-                A mostrar {mostradas.length} de {personagens.length}
+                A mostrar {mostradas.length} de {visiveis.length}
               </p>
             </div>
           )}
         </>
       )}
     </div>
-  )
+  );
 }
