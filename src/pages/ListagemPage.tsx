@@ -7,7 +7,7 @@ import MensagemErro from "../components/MensagemErro";
 import MensagemVazia from "../components/MensagemVazia";
 import { obterPersonagens } from "../services/api";
 import type { FiltroEstado, Personagem } from "../types";
-import { filtrarPersonagens } from "../utils/filtrar";
+import { filtrarPersonagens, ordenarPorNome, type Ordem } from '../utils/filtrar'
 // Quantos cartões aparecem de cada vez (card #20).
 const POR_PAGINA = 24;
 // Ecrã de listagem (rota "/").
@@ -24,6 +24,8 @@ export default function ListagemPage() {
   const [pesquisa, setPesquisa] = useState("");
   // O estado escolhido no filtro (card #10).
   const [filtro, setFiltro] = useState<FiltroEstado>("todos");
+  // A ordem da lista (card #12).
+  const [ordem, setOrdem] = useState<Ordem>("original");
   // Corre quando o ecrã aparece. Array vazio: só uma vez.
   // (Em desenvolvimento corre duas vezes por causa do StrictMode.)
   useEffect(() => {
@@ -47,7 +49,10 @@ export default function ListagemPage() {
   }, []);
   // A lista visível e o contador são CALCULADOS a cada desenho,
   // nunca guardados em estado (T03: "não guardes o que podes calcular").
-  const visiveis = filtrarPersonagens(personagens, pesquisa, filtro);
+  const visiveis = ordenarPorNome(
+    filtrarPersonagens(personagens, pesquisa, filtro),
+    ordem,
+  );
   // slice devolve um array NOVO só com os primeiros "quantos" (não altera o original).
   const mostradas = visiveis.slice(0, quantos);
   const haMais = visiveis.length > quantos;
@@ -60,6 +65,17 @@ export default function ListagemPage() {
     setFiltro(novo);
     setQuantos(POR_PAGINA);
   }
+  // Cada clique passa para a ordem seguinte: original -> A-Z -> Z-A -> original.
+  function trocarOrdem() {
+    setOrdem((atual) =>
+      atual === "original" ? "az" : atual === "az" ? "za" : "original",
+    );
+  }
+  const textoOrdem: Record<Ordem, string> = {
+    original: "Ordenar A–Z",
+    az: "Ordenar Z–A",
+    za: "Ordem original",
+  };
   return (
     <div className="space-y-8">
       <div>
@@ -81,6 +97,18 @@ sm:p-5"
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
               <BarraPesquisa valor={pesquisa} aoMudar={mudarPesquisa} />
               <FiltroEstados ativo={filtro} aoEscolher={mudarFiltro} />
+              <button
+                type="button"
+                onClick={trocarOrdem}
+                className={`shrink-0 rounded-full border-2 border-stone-800 px-5 py-2 text-sm
+font-extrabold ${
+                  ordem === "original"
+                    ? "bg-white hover:bg-amber-50"
+                    : "bg-amber-400"
+                }`}
+              >
+                {textoOrdem[ordem]}
+              </button>
             </div>
           </section>
           {/* aria-live: o leitor de ecrã anuncia o número quando muda. */}

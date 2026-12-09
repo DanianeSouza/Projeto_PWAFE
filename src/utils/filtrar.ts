@@ -12,3 +12,12 @@ return lista
 .filter((p) => p.nome.toLowerCase().includes(texto))
 .filter((p) => filtro === 'todos' || p.estado === filtro)
 }
+// Ordem escolhida pelo utilizador.
+export type Ordem = 'original' | 'az' | 'za'
+// toSorted devolve uma lista NOVA ordenada (o sort normal alteraria a original).
+// localeCompare compara texto com as regras do português (acentos, maiúsculas).
+export function ordenarPorNome(lista: Personagem[], ordem: Ordem): Personagem[] {
+if (ordem === 'original') return lista
+const ordenada = lista.toSorted((a, b) => a.nome.localeCompare(b.nome, 'pt'))
+return ordem === 'az' ? ordenada : ordenada.toReversed()
+}
