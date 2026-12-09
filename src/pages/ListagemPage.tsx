@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import BarraPesquisa from "../components/BarraPesquisa";
 import Carregamento from "../components/Carregamento";
+import FiltroEstados from "../components/FiltroEstados";
 import GrelhaPersonagens from "../components/GrelhaPersonagens";
 import MensagemErro from "../components/MensagemErro";
 import { obterPersonagens } from "../services/api";
-import type { Personagem } from "../types";
+import type { FiltroEstado, Personagem } from "../types";
 // Quantos cartões aparecem de cada vez (card #20).
 const POR_PAGINA = 24;
 // Ecrã de listagem (rota "/").
@@ -19,6 +20,8 @@ export default function ListagemPage() {
   const [quantos, setQuantos] = useState(POR_PAGINA);
   // O que o utilizador escreveu na pesquisa (card #9).
   const [pesquisa, setPesquisa] = useState("");
+  // O estado escolhido no filtro (card #10).
+  const [filtro, setFiltro] = useState<FiltroEstado>("todos");
   // Corre quando o ecrã aparece. Array vazio: só uma vez.
   // (Em desenvolvimento corre duas vezes por causa do StrictMode.)
   useEffect(() => {
@@ -43,15 +46,20 @@ export default function ListagemPage() {
   // A lista visível é CALCULADA a cada desenho, nunca guardada em estado (T03).
   // Comparamos tudo em minúsculas para "luffy" encontrar "Monkey D Luffy".
   const textoPesquisa = pesquisa.trim().toLowerCase();
-  const visiveis = personagens.filter((p) =>
-    p.nome.toLowerCase().includes(textoPesquisa),
-  );
+  // Dois filter encadeados: um não anula o outro (PL03, ex. 6).
+  const visiveis = personagens
+    .filter((p) => p.nome.toLowerCase().includes(textoPesquisa))
+    .filter((p) => filtro === "todos" || p.estado === filtro);
   // slice devolve um array NOVO só com os primeiros "quantos" (não altera o original).
   const mostradas = visiveis.slice(0, quantos);
   const haMais = visiveis.length > quantos;
-  // Quando a pesquisa muda, voltamos a mostrar só os primeiros 24 resultados.
+  // Quando a pesquisa ou o filtro mudam, voltamos a mostrar só os primeiros 24 resultados.
   function mudarPesquisa(texto: string) {
     setPesquisa(texto);
+    setQuantos(POR_PAGINA);
+  }
+  function mudarFiltro(novo: FiltroEstado) {
+    setFiltro(novo);
     setQuantos(POR_PAGINA);
   }
   return (
@@ -72,7 +80,10 @@ export default function ListagemPage() {
             className="rounded-2xl border-2 border-stone-800 bg-white p-4 sombra-papel
 sm:p-5"
           >
-            <BarraPesquisa valor={pesquisa} aoMudar={mudarPesquisa} />
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
+              <BarraPesquisa valor={pesquisa} aoMudar={mudarPesquisa} />
+              <FiltroEstados ativo={filtro} aoEscolher={mudarFiltro} />
+            </div>
           </section>
           <GrelhaPersonagens personagens={mostradas} />
           {haMais && (
