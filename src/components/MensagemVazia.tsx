@@ -7,7 +7,7 @@ children?: ReactNode // opcional: um botão ou uma ligação por baixo do texto
 // Mensagem para quando não há nada para mostrar (pesquisa sem resultados, lista vazia).
 export default function MensagemVazia({ titulo, texto, children }: MensagemVaziaProps) {
 return (
-<div className="mx-auto flex max-w-xl flex-col items-center rounded-2xl border-2 borderstone-800 bg-amber-50 px-8 py-12 text-center sombra-papel">
+<div className="mx-auto flex max-w-xl flex-col items-center rounded-2xl border-2 border-stone-800 bg-amber-50 px-8 py-12 text-center sombra-papel">
 <span className="grid h-16 w-16 place-items-center rounded-full border-2 border-stone-800
 bg-sky-100 text-sky-700">
 <svg viewBox="0 0 24 24" aria-hidden="true" className="h-8 w-8" fill="none"
