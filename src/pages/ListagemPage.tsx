@@ -7,7 +7,11 @@ import MensagemErro from "../components/MensagemErro";
 import MensagemVazia from "../components/MensagemVazia";
 import { obterPersonagens } from "../services/api";
 import type { FiltroEstado, Personagem } from "../types";
-import { filtrarPersonagens, ordenarPorNome, type Ordem } from '../utils/filtrar'
+import {
+  filtrarPersonagens,
+  ordenarPorNome,
+  type Ordem,
+} from "../utils/filtrar";
 // Quantos cartões aparecem de cada vez (card #20).
 const POR_PAGINA = 24;
 // Ecrã de listagem (rota "/").
@@ -71,6 +75,16 @@ export default function ListagemPage() {
       atual === "original" ? "az" : atual === "az" ? "za" : "original",
     );
   }
+  // Volta tudo ao início: pesquisa vazia, filtro "todos" e ordem original.
+  function limparFiltros() {
+    setPesquisa("");
+    setFiltro("todos");
+    setOrdem("original");
+    setQuantos(POR_PAGINA);
+  }
+  // Só mostramos "Limpar filtros" quando há alguma coisa para limpar.
+  const haFiltros =
+    pesquisa !== "" || filtro !== "todos" || ordem !== "original";
   const textoOrdem: Record<Ordem, string> = {
     original: "Ordenar A–Z",
     az: "Ordenar Z–A",
@@ -112,17 +126,38 @@ font-extrabold ${
             </div>
           </section>
           {/* aria-live: o leitor de ecrã anuncia o número quando muda. */}
-          <p
-            aria-live="polite"
-            className="w-fit rounded-full bg-amber-400 px-4 py-2 fontextrabold text-stone-900"
-          >
-            {visiveis.length} de {personagens.length} personagens
-          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <p
+              aria-live="polite"
+              className="rounded-full bg-amber-400 px-4 py-2 font-extrabold
+text-stone-900"
+            >
+              {visiveis.length} de {personagens.length} personagens
+            </p>
+            {haFiltros && (
+              <button
+                type="button"
+                onClick={limparFiltros}
+                className="font-bold text-sky-800 underline decoration-2 underline-offset-4
+hover:text-sky-950"
+              >
+                Limpar filtros
+              </button>
+            )}
+          </div>
           {visiveis.length === 0 ? (
             <MensagemVazia
               titulo="Nenhum pirata encontrado"
               texto="Nenhuma personagem corresponde à pesquisa e ao filtro escolhidos."
-            />
+            >
+              <button
+                type="button"
+                onClick={limparFiltros}
+                className="rounded-full border-2 border-stone-800 bg-red-600 px-5 py-2 fontextrabold text-white sombra-botao hover:bg-red-700"
+              >
+                Limpar filtros
+              </button>
+            </MensagemVazia>
           ) : (
             <GrelhaPersonagens personagens={mostradas} />
           )}
