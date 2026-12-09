@@ -18,7 +18,7 @@ export default function FiltroEstados({
     <div
       role="group"
       aria-label="Filtrar por estado"
-      className="flex gap-2 overflow-x-auto pb1"
+      className="flex gap-2 overflow-x-auto pb-1"
     >
       {OPCOES.map((opcao) => (
         <button
@@ -26,7 +26,7 @@ export default function FiltroEstados({
           type="button"
           aria-pressed={ativo === opcao}
           onClick={() => aoEscolher(opcao)}
-          className={`shrink-0 rounded-full border-2 border-stone-800 px-4 py-2 text-sm fontextrabold transition-colors ${
+          className={`shrink-0 rounded-full border-2 border-stone-800 px-4 py-2 text-sm font-extrabold transition-colors ${
             ativo === opcao
               ? "bg-sky-700 text-white"
               : "bg-white text-stone-800 hover:bg-sky-50"

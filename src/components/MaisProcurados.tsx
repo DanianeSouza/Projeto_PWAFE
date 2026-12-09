@@ -38,7 +38,7 @@ sm:px-8"
           <li key={p.id} className={`${ORDEM[i]} w-1/3 max-w-56`}>
             <Link
               to={`/personagens/${p.id}`}
-              className="group flex flex-col items-center textcenter"
+              className="group flex flex-col items-center text-center"
             >
               <Avatar nome={p.nome} />
               <span className="mt-2 max-w-full truncate font-pirata text-lg sm:text-2xl">
@@ -53,7 +53,7 @@ sm:px-8"
                */}
               <div
                 className={`${DEGRAUS[i].altura} ${DEGRAUS[i].cor} madeira mt-2 flex w-full
-justify-center border-x-2 border-t-2 border-stone-800 pt-3 text-white transition-all grouphover:pt-5`}
+justify-center border-x-2 border-t-2 border-stone-800 pt-3 text-white transition-all group-hover:pt-5`}
               >
                 <span className="font-bangers text-4xl">
                   {DEGRAUS[i].lugar}
