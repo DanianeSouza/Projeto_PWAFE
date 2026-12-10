@@ -1,22 +1,59 @@
+import { useState } from 'react'
 import { Route, Routes } from 'react-router'
 import Layout from './components/Layout'
-import ListagemPage from './pages/ListagemPage'
 import DetalhePage from './pages/DetalhePage'
+import ListagemPage from './pages/ListagemPage'
 import MinhaListaPage from './pages/MinhaListaPage'
 import NaoEncontradaPage from './pages/NaoEncontradaPage'
+import type { Personagem } from './types'
+
 
 // As três rotas obrigatórias do enunciado: listagem, detalhe e lista pessoal.
-// O estado da lista pessoal vai viver AQUI (o pai comum das páginas) e desce
-// por props, porque o enunciado não permite Context API (card #13).
+// O estado da lista pessoal vive AQUI, no pai comum das páginas, e desce por
+// props, porque o enunciado não permite Context API (T03: levantar o estado).
 export default function App() {
-  return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<ListagemPage />} />
-        <Route path="/personagens/:id" element={<DetalhePage />} />
-        <Route path="/minha-lista" element={<MinhaListaPage />} />
-        <Route path="*" element={<NaoEncontradaPage />} />
-      </Route>
-    </Routes>
-  )
+    // Lista pessoal (card #13). Fica em memória: ao recarregar a página, perde-se.
+    const [favoritos, setFavoritos] = useState<Personagem[]>([])
+
+
+    // Acrescenta uma personagem, sem repetir. Spread: cria um array NOVO (nunca push).
+    function adicionarFavorito(personagem: Personagem) {
+        setFavoritos((atuais) =>
+            atuais.some((p) => p.id === personagem.id) ? atuais : [...atuais, personagem],
+        )
+    }
+
+
+    // Remove pelo id. filter cria um array NOVO (o estado nunca se altera à mão).
+    function removerFavorito(id: number) {
+        setFavoritos((atuais) => atuais.filter((p) => p.id !== id))
+    }
+
+
+    // Um só botão serve para as duas coisas: se já está na lista, remove; senão, acrescenta.
+    function alternarFavorito(personagem: Personagem) {
+        if (favoritos.some((p) => p.id === personagem.id)) {
+            removerFavorito(personagem.id)
+        } else {
+            adicionarFavorito(personagem)
+        }
+    }
+
+
+    return (
+        <Routes>
+         <Route element={<Layout />}>
+           <Route
+             path="/"
+             element={<ListagemPage favoritos={favoritos} aoAlternarFavorito={alternarFavorito} />}
+           />
+           <Route path="/personagens/:id" element={<DetalhePage />} />
+           <Route
+             path="/minha-lista"
+             element={<MinhaListaPage favoritos={favoritos} aoRemover={removerFavorito} />}
+           />
+           <Route path="*" element={<NaoEncontradaPage />} />
+         </Route>
+        </Routes>
+    )
 }
