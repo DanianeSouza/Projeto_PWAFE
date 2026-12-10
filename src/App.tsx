@@ -16,16 +16,37 @@ export default function App() {
     const [favoritos, setFavoritos] = useState<Personagem[]>([])
 
 
+    // Acrescenta uma personagem, sem repetir. Spread: cria um array NOVO (nunca push).
+    function adicionarFavorito(personagem: Personagem) {
+        setFavoritos((atuais) =>
+            atuais.some((p) => p.id === personagem.id) ? atuais : [...atuais, personagem],
+        )
+    }
+
+
     // Remove pelo id. filter cria um array NOVO (o estado nunca se altera à mão).
     function removerFavorito(id: number) {
         setFavoritos((atuais) => atuais.filter((p) => p.id !== id))
     }
 
 
+    // Um só botão serve para as duas coisas: se já está na lista, remove; senão, acrescenta.
+    function alternarFavorito(personagem: Personagem) {
+        if (favoritos.some((p) => p.id === personagem.id)) {
+            removerFavorito(personagem.id)
+        } else {
+            adicionarFavorito(personagem)
+        }
+    }
+
+
     return (
         <Routes>
          <Route element={<Layout />}>
-           <Route path="/" element={<ListagemPage />} />
+           <Route
+             path="/"
+             element={<ListagemPage favoritos={favoritos} aoAlternarFavorito={alternarFavorito} />}
+           />
            <Route path="/personagens/:id" element={<DetalhePage />} />
            <Route
              path="/minha-lista"
