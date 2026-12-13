@@ -1,4 +1,4 @@
-import { NavLink } from "react-router";
+import { Link, NavLink } from "react-router";
 
 type LigacaoProps = {
   para: string;
@@ -50,6 +50,17 @@ export default function Cabecalho() {
         <nav aria-label="Navegação principal" className="flex flex-wrap gap-2">
           <Ligacao para="/" texto="Personagens" />
           <Ligacao para="/minha-lista" texto="A minha lista" />
+          {/* Link e não NavLink: "/aleatoria" nunca fica ativa, salta logo para um detalhe (card #23). */}
+          <Link
+            to="/aleatoria"
+            className="inline-flex items-center gap-2 rounded-full border-2 border-stone-800 bg-amber-400 px-5 py-2 text-sm font-black text-stone-900 sombra-botao transition-transform hover:-translate-y-0.5"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" />
+            </svg>
+            Lançar a bússola
+          </Link>
         </nav>
       </div>
     </header>
