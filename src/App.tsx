@@ -3,6 +3,7 @@ import Layout from './components/Layout'
 import ListagemPage from './pages/ListagemPage'
 import DetalhePage from './pages/DetalhePage'
 import MinhaListaPage from './pages/MinhaListaPage'
+import AleatoriaPage from './pages/AleatoriaPage'
 import NaoEncontradaPage from './pages/NaoEncontradaPage'
 
 // As três rotas obrigatórias do enunciado: listagem, detalhe e lista pessoal.
@@ -15,6 +16,7 @@ export default function App() {
         <Route path="/" element={<ListagemPage />} />
         <Route path="/personagens/:id" element={<DetalhePage />} />
         <Route path="/minha-lista" element={<MinhaListaPage />} />
+        <Route path="/aleatoria" element={<AleatoriaPage />} />
         <Route path="*" element={<NaoEncontradaPage />} />
       </Route>
     </Routes>
