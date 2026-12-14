@@ -4,6 +4,7 @@ import Layout from './components/Layout'
 import DetalhePage from './pages/DetalhePage'
 import ListagemPage from './pages/ListagemPage'
 import MinhaListaPage from './pages/MinhaListaPage'
+import AleatoriaPage from './pages/AleatoriaPage'
 import NaoEncontradaPage from './pages/NaoEncontradaPage'
 import type { Personagem } from './types'
 
@@ -52,6 +53,7 @@ export default function App() {
              path="/minha-lista"
              element={<MinhaListaPage favoritos={favoritos} aoRemover={removerFavorito} />}
            />
+           <Route path="/aleatoria" element={<AleatoriaPage />} />
            <Route path="*" element={<NaoEncontradaPage />} />
          </Route>
         </Routes>
