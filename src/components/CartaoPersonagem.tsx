@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import type { Personagem } from '../types'
 import { TEXTO_ESTADO, VARIANTE_ESTADO } from '../utils/estado'
 import Avatar from './Avatar'
+import BotaoFavorito from './BotaoFavorito'
 import Etiqueta from './Etiqueta'
 import Recompensa from './Recompensa'
 
@@ -20,9 +21,7 @@ export default function CartaoPersonagem({ personagem, naLista, aoAlternar }: Ca
      <article className="flex min-h-80 flex-col rounded-2xl border-2 border-stone-800 bg-amber-50 p-5 sombra-papel transition-all duration-200 hover:-translate-y-1 hover:-rotate-1 hover:shadow-[8px_9px_0_var(--color-stone-800)]">
         <div className="flex items-start justify-between gap-2">
          <Avatar nome={personagem.nome} />
-         <button type="button" onClick={aoAlternar} className="text-sm font-bold text-red-700 underline">
-           {naLista ? 'Remover da lista' : 'Adicionar à lista'}
-         </button>
+         <BotaoFavorito naLista={naLista} aoCarregar={aoAlternar} compacto />
         </div>
 
 
