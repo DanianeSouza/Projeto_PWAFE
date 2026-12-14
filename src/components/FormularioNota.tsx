@@ -3,151 +3,135 @@ import type { NotaPessoal, Personagem } from '../types'
 
 type FormularioNotaProps = {
     personagens: Personagem[]
-    aoGuardar: (nota: Omit<NotaPessoal, 'id' | 'criadaEm'>) => void
+    aoGuardar: (nota: NotaPessoal) => void
 }
 
-type CamposFormulario = {
-    personagemId: string
-    classificacao: string
-    comentario: string
+type Erros = {
+    personagem?: string
+    classificacao?: string
+    comentario?: string
 }
 
-type ErrosFormulario = Record<keyof CamposFormulario, string>
+const MINIMO = 10
+const MAXIMO = 200
 
-const CAMPOS_VAZIOS: CamposFormulario = {
-    personagemId: '',
-    classificacao: '',
-    comentario: '',
-}
-
-const ERROS_VAZIOS: ErrosFormulario = {
-    personagemId: '',
-    classificacao: '',
-    comentario: '',
-}
-
+// Formulário controlado (PL03): cada campo tem o seu estado e o React é a "fonte da verdade".
+// Responsável: Guilherme Gomes (card #16).
 export default function FormularioNota({ personagens, aoGuardar }: FormularioNotaProps) {
-    const [campos, setCampos] = useState<CamposFormulario>(CAMPOS_VAZIOS)
-    const [erros, setErros] = useState<ErrosFormulario>(ERROS_VAZIOS)
-    const [notaGuardada, setNotaGuardada] = useState(false)
+    const [personagemId, setPersonagemId] = useState('')
+    const [classificacao, setClassificacao] = useState(0)
+    const [comentario, setComentario] = useState('')
+    const [erros, setErros] = useState<Erros>({})
+    const [guardada, setGuardada] = useState(false)
 
-    function atualizarCampo(campo: keyof CamposFormulario, valor: string) {
-        setCampos((atuais) => ({ ...atuais, [campo]: valor }))
-        setErros((atuais) => ({ ...atuais, [campo]: '' }))
-        setNotaGuardada(false)
+    function validar(): Erros {
+        const novos: Erros = {}
+        if (personagemId === '') novos.personagem = 'Escolhe uma personagem.'
+        if (classificacao === 0) novos.classificacao = 'Dá entre 1 e 5 estrelas.'
+        const tamanho = comentario.trim().length
+        if (tamanho < MINIMO) novos.comentario = `Escreve pelo menos ${MINIMO} caracteres.`
+        if (tamanho > MAXIMO) novos.comentario = `No máximo ${MAXIMO} caracteres.`
+        return novos
     }
 
-    function guardarNota(evento: FormEvent<HTMLFormElement>) {
+    function submeter(evento: FormEvent<HTMLFormElement>) {
         evento.preventDefault()
+        const novos = validar()
+        setErros(novos)
+        setGuardada(false)
+        if (Object.keys(novos).length > 0) return
 
-        const personagem = personagens.find((item) => String(item.id) === campos.personagemId)
-        const classificacao = Number(campos.classificacao)
-        const novosErros: ErrosFormulario = {
-            personagemId: personagem ? '' : 'Escolhe uma personagem da tua lista.',
-            classificacao:
-                Number.isInteger(classificacao) && classificacao >= 1 && classificacao <= 5
-                    ? ''
-                    : 'Escolhe uma classificação entre 1 e 5.',
-            comentario: campos.comentario.trim() ? '' : 'Escreve um comentário.',
-        }
-
-        setErros(novosErros)
-        setNotaGuardada(false)
-
-        if (Object.values(novosErros).some(Boolean) || !personagem) {
-            return
-        }
+        const escolhida = personagens.find((personagem) => personagem.id === Number(personagemId))
+        if (!escolhida) return
 
         aoGuardar({
-            personagemId: personagem.id,
-            nomePersonagem: personagem.nome,
+            id: Date.now(),
+            personagemId: escolhida.id,
+            nomePersonagem: escolhida.nome,
             classificacao,
-            comentario: campos.comentario.trim(),
+            comentario: comentario.trim(),
+            criadaEm: new Date().toLocaleDateString('pt-PT'),
         })
-        setCampos({ ...CAMPOS_VAZIOS })
-        setErros({ ...ERROS_VAZIOS })
-        setNotaGuardada(true)
+
+        // Limpa o formulário depois de guardar.
+        setPersonagemId('')
+        setClassificacao(0)
+        setComentario('')
+        setGuardada(true)
     }
 
-    return (
-        <form className="space-y-5" noValidate onSubmit={guardarNota}>
-            {personagens.length === 0 && (
-                <p className="rounded-lg bg-sky-50 p-3 text-sm text-sky-900">
-                    Adiciona primeiro uma personagem à tua lista para poderes guardar uma nota.
-                </p>
-            )}
+    const campo = 'w-full rounded-xl border-2 border-stone-800 bg-white px-4 py-3 font-semibold'
 
+    return (
+        <form onSubmit={submeter} noValidate className="space-y-5">
             <div>
-                <label htmlFor="nota-personagem" className="mb-1 block font-bold">
+                <label htmlFor="nota-personagem" className="mb-1 block font-extrabold">
                     Personagem
                 </label>
                 <select
                     id="nota-personagem"
-                    className="w-full rounded-lg border-2 border-stone-700 bg-white px-3 py-2"
-                    value={campos.personagemId}
-                    onChange={(evento) => atualizarCampo('personagemId', evento.target.value)}
-                    aria-invalid={Boolean(erros.personagemId)}
-                    aria-describedby={erros.personagemId ? 'erro-nota-personagem' : undefined}
-                    required
+                    value={personagemId}
+                    onChange={(evento) => setPersonagemId(evento.target.value)}
+                    className={campo}
                 >
-                    <option value="">Escolhe uma personagem</option>
+                    <option value="">Escolhe da tua lista...</option>
                     {personagens.map((personagem) => (
                         <option key={personagem.id} value={personagem.id}>
                             {personagem.nome}
                         </option>
                     ))}
                 </select>
-                {erros.personagemId && (
-                    <p id="erro-nota-personagem" role="alert" className="mt-1 text-sm font-bold text-red-700">
-                        {erros.personagemId}
-                    </p>
+                {erros.personagem && (
+                    <p className="mt-1 text-sm font-bold text-red-700">{erros.personagem}</p>
                 )}
             </div>
 
-            <div>
-                <label htmlFor="nota-classificacao" className="mb-1 block font-bold">
-                    Classificação (1–5)
-                </label>
-                <select
-                    id="nota-classificacao"
-                    className="w-full rounded-lg border-2 border-stone-700 bg-white px-3 py-2"
-                    value={campos.classificacao}
-                    onChange={(evento) => atualizarCampo('classificacao', evento.target.value)}
-                    aria-invalid={Boolean(erros.classificacao)}
-                    aria-describedby={erros.classificacao ? 'erro-nota-classificacao' : undefined}
-                    required
-                >
-                    <option value="">Escolhe uma classificação</option>
+            <fieldset>
+                <legend className="mb-1 font-extrabold">Classificação</legend>
+                <div className="flex gap-2">
                     {[1, 2, 3, 4, 5].map((valor) => (
-                        <option key={valor} value={valor}>
-                            {valor}
-                        </option>
+                        <label key={valor} className="cursor-pointer">
+                            <input
+                                type="radio"
+                                name="classificacao"
+                                value={valor}
+                                checked={classificacao === valor}
+                                onChange={() => setClassificacao(valor)}
+                                className="sr-only"
+                            />
+                            <span
+                                className={`text-3xl ${valor <= classificacao ? 'text-amber-500' : 'text-stone-300'}`}
+                                aria-hidden="true"
+                            >
+                                ★
+                            </span>
+                            <span className="sr-only">
+                                {valor} {valor === 1 ? 'estrela' : 'estrelas'}
+                            </span>
+                        </label>
                     ))}
-                </select>
+                </div>
                 {erros.classificacao && (
-                    <p id="erro-nota-classificacao" role="alert" className="mt-1 text-sm font-bold text-red-700">
-                        {erros.classificacao}
-                    </p>
+                    <p className="mt-1 text-sm font-bold text-red-700">{erros.classificacao}</p>
                 )}
-            </div>
+            </fieldset>
 
             <div>
-                <label htmlFor="nota-comentario" className="mb-1 block font-bold">
+                <label htmlFor="nota-comentario" className="mb-1 block font-extrabold">
                     Comentário
                 </label>
                 <textarea
                     id="nota-comentario"
-                    className="min-h-28 w-full rounded-lg border-2 border-stone-700 bg-white px-3 py-2"
-                    value={campos.comentario}
-                    onChange={(evento) => atualizarCampo('comentario', evento.target.value)}
-                    aria-invalid={Boolean(erros.comentario)}
-                    aria-describedby={erros.comentario ? 'erro-nota-comentario' : undefined}
-                    required
+                    rows={3}
+                    value={comentario}
+                    onChange={(evento) => setComentario(evento.target.value)}
+                    className={campo}
                 />
+                <p className="text-right text-sm text-stone-500">
+                    {comentario.trim().length}/{MAXIMO}
+                </p>
                 {erros.comentario && (
-                    <p id="erro-nota-comentario" role="alert" className="mt-1 text-sm font-bold text-red-700">
-                        {erros.comentario}
-                    </p>
+                    <p className="text-sm font-bold text-red-700">{erros.comentario}</p>
                 )}
             </div>
 
@@ -157,9 +141,8 @@ export default function FormularioNota({ personagens, aoGuardar }: FormularioNot
             >
                 Guardar nota
             </button>
-
-            {notaGuardada && (
-                <p role="status" aria-live="polite" className="font-bold text-green-800">
+            {guardada && (
+                <p role="status" className="font-bold text-emerald-700">
                     Nota guardada!
                 </p>
             )}

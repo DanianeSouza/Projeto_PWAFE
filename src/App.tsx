@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { Route, Routes } from 'react-router'
 import Layout from './components/Layout'
 import DetalhePage from './pages/DetalhePage'
@@ -16,7 +16,6 @@ export default function App() {
     // Lista pessoal (card #13). Fica em memória: ao recarregar a página, perde-se.
     const [favoritos, setFavoritos] = useState<Personagem[]>([])
     const [notas, setNotas] = useState<NotaPessoal[]>([])
-    const proximoIdNota = useRef(1)
 
 
     // Acrescenta uma personagem, sem repetir. Spread: cria um array NOVO (nunca push).
@@ -42,14 +41,13 @@ export default function App() {
         }
     }
 
-    function adicionarNota(novaNota: Omit<NotaPessoal, 'id' | 'criadaEm'>) {
-        const nota: NotaPessoal = {
-            ...novaNota,
-            id: proximoIdNota.current,
-            criadaEm: new Date().toISOString(),
-        }
-        proximoIdNota.current += 1
-        setNotas((atuais) => [...atuais, nota])
+    function adicionarNota(nota: NotaPessoal) {
+        setNotas((atuais) => [nota, ...atuais])
+    }
+
+
+    function removerNota(id: number) {
+        setNotas((atuais) => atuais.filter((nota) => nota.id !== id))
     }
 
 
@@ -68,7 +66,8 @@ export default function App() {
                  favoritos={favoritos}
                  notas={notas}
                  aoRemover={removerFavorito}
-                 aoAdicionarNota={adicionarNota}
+                 aoGuardarNota={adicionarNota}
+                 aoRemoverNota={removerNota}
                />
              }
            />
