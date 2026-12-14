@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Route, Routes } from 'react-router'
 import Layout from './components/Layout'
 import DetalhePage from './pages/DetalhePage'
@@ -6,7 +6,7 @@ import ListagemPage from './pages/ListagemPage'
 import MinhaListaPage from './pages/MinhaListaPage'
 import AleatoriaPage from './pages/AleatoriaPage'
 import NaoEncontradaPage from './pages/NaoEncontradaPage'
-import type { Personagem } from './types'
+import type { NotaPessoal, Personagem } from './types'
 
 
 // As três rotas obrigatórias do enunciado: listagem, detalhe e lista pessoal.
@@ -15,6 +15,8 @@ import type { Personagem } from './types'
 export default function App() {
     // Lista pessoal (card #13). Fica em memória: ao recarregar a página, perde-se.
     const [favoritos, setFavoritos] = useState<Personagem[]>([])
+    const [notas, setNotas] = useState<NotaPessoal[]>([])
+    const proximoIdNota = useRef(1)
 
 
     // Acrescenta uma personagem, sem repetir. Spread: cria um array NOVO (nunca push).
@@ -40,6 +42,16 @@ export default function App() {
         }
     }
 
+    function adicionarNota(novaNota: Omit<NotaPessoal, 'id' | 'criadaEm'>) {
+        const nota: NotaPessoal = {
+            ...novaNota,
+            id: proximoIdNota.current,
+            criadaEm: new Date().toISOString(),
+        }
+        proximoIdNota.current += 1
+        setNotas((atuais) => [...atuais, nota])
+    }
+
 
     return (
         <Routes>
@@ -51,7 +63,14 @@ export default function App() {
            <Route path="/personagens/:id" element={<DetalhePage />} />
            <Route
              path="/minha-lista"
-             element={<MinhaListaPage favoritos={favoritos} aoRemover={removerFavorito} />}
+             element={
+               <MinhaListaPage
+                 favoritos={favoritos}
+                 notas={notas}
+                 aoRemover={removerFavorito}
+                 aoAdicionarNota={adicionarNota}
+               />
+             }
            />
            <Route path="/aleatoria" element={<AleatoriaPage />} />
            <Route path="*" element={<NaoEncontradaPage />} />
