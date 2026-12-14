@@ -1,4 +1,6 @@
-import Seccao from '../components/Seccao'
+import { Link } from 'react-router'
+import GrelhaPersonagens from '../components/GrelhaPersonagens'
+import MensagemVazia from '../components/MensagemVazia'
 import type { Personagem } from '../types'
 
 
@@ -10,23 +12,37 @@ type MinhaListaPageProps = {
 
 // Ecrã da lista pessoal (rota "/minha-lista").
 // Responsável: Guilherme Gomes (cards #13 a #16 e #22).
-// Versão provisória: uma lista simples. O ecrã final é o card #15.
+// Reutiliza a GrelhaPersonagens do Diogo: cada cartão aqui está sempre "na lista",
+// por isso carregar no coração remove-o.
 export default function MinhaListaPage({ favoritos, aoRemover }: MinhaListaPageProps) {
     return (
-        <div className="space-y-8">
-          <h1 className="titulo-aventura font-pirata text-5xl leading-none sm:text-7xl">A minha lista</h1>
-          <Seccao titulo="Favoritos">
-            <ul className="space-y-2">
-              {favoritos.map((p) => (
-                 <li key={p.id} className="flex items-center justify-between gap-2 font-bold">
-                    {p.nome}
-                    <button type="button" onClick={() => aoRemover(p.id)} className="text-sm font-bold text-red-700 underline">
-                      Remover
-                    </button>
-                 </li>
-              ))}
-            </ul>
-          </Seccao>
-        </div>
+     <div className="space-y-8">
+       <header>
+         <p className="font-bold uppercase tracking-[0.18em] text-sky-700">A tua tripulação</p>
+         <h1 className="titulo-aventura font-pirata text-5xl leading-none sm:text-7xl">A minha lista</h1>
+         <p className="mt-2 font-bold text-stone-600">
+           {favoritos.length === 1 ? '1 personagem guardada' : `${favoritos.length} personagens guardadas`}
+         </p>
+       </header>
+
+
+       {/* Renderização condicional (T02): lista vazia ou grelha. */}
+       {favoritos.length === 0 ? (
+         <MensagemVazia titulo="A tua lista está vazia" texto="Carrega no coração de uma personagem para a juntares à tua tripulação.">
+           <Link
+             to="/"
+             className="inline-block rounded-full border-2 border-stone-800 bg-red-600 px-6 py-3 font-extrabold text-white sombra-botao hover:bg-red-700"
+           >
+             Ir procurar personagens
+           </Link>
+         </MensagemVazia>
+       ) : (
+         <GrelhaPersonagens
+           personagens={favoritos}
+           favoritos={favoritos}
+           aoAlternarFavorito={(personagem) => aoRemover(personagem.id)}
+         />
+       )}
+     </div>
     )
 }
