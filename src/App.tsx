@@ -6,7 +6,7 @@ import ListagemPage from './pages/ListagemPage'
 import MinhaListaPage from './pages/MinhaListaPage'
 import AleatoriaPage from './pages/AleatoriaPage'
 import NaoEncontradaPage from './pages/NaoEncontradaPage'
-import type { Personagem } from './types'
+import type { NotaPessoal, Personagem } from './types'
 
 
 // As três rotas obrigatórias do enunciado: listagem, detalhe e lista pessoal.
@@ -15,6 +15,7 @@ import type { Personagem } from './types'
 export default function App() {
     // Lista pessoal (card #13). Fica em memória: ao recarregar a página, perde-se.
     const [favoritos, setFavoritos] = useState<Personagem[]>([])
+    const [notas, setNotas] = useState<NotaPessoal[]>([])
 
 
     // Acrescenta uma personagem, sem repetir. Spread: cria um array NOVO (nunca push).
@@ -40,6 +41,15 @@ export default function App() {
         }
     }
 
+    function adicionarNota(nota: NotaPessoal) {
+        setNotas((atuais) => [nota, ...atuais])
+    }
+
+
+    function removerNota(id: number) {
+        setNotas((atuais) => atuais.filter((nota) => nota.id !== id))
+    }
+
 
     return (
         <Routes>
@@ -51,7 +61,15 @@ export default function App() {
            <Route path="/personagens/:id" element={<DetalhePage />} />
            <Route
              path="/minha-lista"
-             element={<MinhaListaPage favoritos={favoritos} aoRemover={removerFavorito} />}
+             element={
+               <MinhaListaPage
+                 favoritos={favoritos}
+                 notas={notas}
+                 aoRemover={removerFavorito}
+                 aoGuardarNota={adicionarNota}
+                 aoRemoverNota={removerNota}
+               />
+             }
            />
            <Route path="/aleatoria" element={<AleatoriaPage />} />
            <Route path="*" element={<NaoEncontradaPage />} />
