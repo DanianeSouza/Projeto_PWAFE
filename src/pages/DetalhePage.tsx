@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import Carregamento from '../components/Carregamento'
+import BotaoFavorito from '../components/BotaoFavorito'
 import CartazProcurado from '../components/CartazProcurado'
 import Etiqueta from '../components/Etiqueta'
 import MensagemErro from '../components/MensagemErro'
@@ -9,9 +10,14 @@ import { obterPersonagem } from '../services/api'
 import type { Personagem } from '../types'
 import { TEXTO_ESTADO, VARIANTE_ESTADO } from '../utils/estado'
 
+type DetalhePageProps = {
+  favoritos: Personagem[]
+  aoAlternarFavorito: (personagem: Personagem) => void
+}
+
 // Ecrã de detalhe (rota "/personagens/:id").
 // Responsável: Daniane Souza (card #3).
-export default function DetalhePage() {
+export default function DetalhePage({ favoritos, aoAlternarFavorito }: DetalhePageProps) {
   // O id vem do endereço, sempre como texto: "/personagens/12" dá id = "12".
   const { id } = useParams()
 
@@ -74,8 +80,13 @@ export default function DetalhePage() {
           <div className="space-y-6">
             <header>
               <h1 className="titulo-aventura font-pirata text-5xl leading-none sm:text-6xl">{personagem.nome}</h1>
-              <div className="mt-3">
+              <div className="mt-4 flex flex-wrap items-center gap-3">
                 <Etiqueta texto={TEXTO_ESTADO[personagem.estado]} variante={VARIANTE_ESTADO[personagem.estado]} />
+                {/* O mesmo botão do Guilherme, agora na versão com texto. */}
+                <BotaoFavorito
+                  naLista={favoritos.some((f) => f.id === personagem.id)}
+                  aoCarregar={() => aoAlternarFavorito(personagem)}
+                />
               </div>
             </header>
 

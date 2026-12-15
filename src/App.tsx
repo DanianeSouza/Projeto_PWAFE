@@ -53,12 +53,12 @@ export default function App() {
 
     return (
         <Routes>
-         <Route element={<Layout />}>
+         <Route element={<Layout totalFavoritos={favoritos.length} />}>
            <Route
              path="/"
              element={<ListagemPage favoritos={favoritos} aoAlternarFavorito={alternarFavorito} />}
            />
-           <Route path="/personagens/:id" element={<DetalhePage />} />
+           <Route path="/personagens/:id" element={<DetalhePage favoritos={favoritos} aoAlternarFavorito={alternarFavorito} />} />
            <Route
              path="/minha-lista"
              element={
