@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import EstatisticasTripulacao from '../components/EstatisticasTripulacao'
 import FormularioNota from '../components/FormularioNota'
 import GrelhaPersonagens from '../components/GrelhaPersonagens'
 import ListaNotas from '../components/ListaNotas'
@@ -51,11 +52,14 @@ export default function MinhaListaPage({
                     </Link>
                 </MensagemVazia>
             ) : (
-                <GrelhaPersonagens
-                    personagens={favoritos}
-                    favoritos={favoritos}
-                    aoAlternarFavorito={(personagem) => aoRemover(personagem.id)}
-                />
+                <>
+                    <EstatisticasTripulacao tripulacao={favoritos} />
+                    <GrelhaPersonagens
+                        personagens={favoritos}
+                        favoritos={favoritos}
+                        aoAlternarFavorito={(personagem) => aoRemover(personagem.id)}
+                    />
+                </>
             )}
 
             <Seccao titulo="Diário de bordo">
