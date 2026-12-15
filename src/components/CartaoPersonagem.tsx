@@ -4,6 +4,7 @@ import { TEXTO_ESTADO, VARIANTE_ESTADO } from '../utils/estado'
 import Avatar from './Avatar'
 import BotaoFavorito from './BotaoFavorito'
 import Etiqueta from './Etiqueta'
+import NivelPerigo from './NivelPerigo'
 import Recompensa from './Recompensa'
 
 
@@ -43,6 +44,10 @@ export default function CartaoPersonagem({ personagem, naLista, aoAlternar }: Ca
          <dt className="mt-3 text-xs font-extrabold uppercase tracking-wider text-stone-500">Recompensa</dt>
          <dd>
            <Recompensa valor={personagem.recompensa} />
+         </dd>
+         <dt className="sr-only">Perigo</dt>
+         <dd className="mt-2">
+           <NivelPerigo recompensa={personagem.recompensa} />
          </dd>
         </dl>
       </article>
