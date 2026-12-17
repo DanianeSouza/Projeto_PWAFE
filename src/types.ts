@@ -9,23 +9,26 @@
 export type EstadoPersonagem = 'vivo' | 'morto' | 'desconhecido'
 
 export type FrutaDoDiabo = {
-  nome: string // ex.: "Human-Human Fruit"
-  nomeJapones: string | null // ex.: "Hito Hito no Mi"
-  tipo: string // ex.: "Paramecia", "Logia", "Zoan Mythical"
-  imagem: string | null // URL da imagem da fruta
+  nome: string // ex.: "Gomu Gomu no Mi"
+  nomeJapones: string | null
+  tipo: string // ex.: "Paramecia", "Logia", "Zoan"
+  imagem: string | null
 }
 
 export type Personagem = {
-  id: string // a API usa códigos (UUID), ex.: "7cc1d5ca-fb8c-46d4-b521-521fc7b28b3c"
+  id: string
   nome: string
+  nomeJapones: string | null
   estado: EstadoPersonagem
-  raca: string | null // ex.: "Humans"
+  raca: string | null
   idade: string | null // ex.: "19 anos"
   altura: string | null // ex.: "174 cm"
   recompensa: number | null // em berries; null quando a API não tem
   tripulacao: string | null // ex.: "Straw Hat Pirates"
   fruta: FrutaDoDiabo | null // null quando não comeu nenhuma
-  imagem: string | null // URL do retrato da personagem
+  imagem: string | null
+  primeiroCapitulo: number | null
+  primeiroEpisodio: number | null
 }
 
 // Valor do filtro: um dos estados ou "todos".

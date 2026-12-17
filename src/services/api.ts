@@ -11,6 +11,7 @@ const POR_PEDIDO = 100
 
 type NomeDaApi = {
   en: string
+  jp?: string | null
   romaji?: string | null
 }
 
@@ -47,6 +48,8 @@ type PersonagemDaApi = {
   devil_fruits?: FrutaDaApi[] | null
   affiliations?: AfiliacaoDaApi[] | null
   races?: RacaDaApi[] | null
+  first_chapter?: number | null
+  first_episode?: number | null
 }
 
 // ---- Conversão do formato da API para os nossos tipos (como na PL04) ----
@@ -62,22 +65,25 @@ function paraEstado(status: string | null | undefined): EstadoPersonagem {
 // ou, se não houver nenhuma ativa, a maior de todas.
 function paraRecompensa(lista: RecompensaDaApi[] | null | undefined): number | null {
   if (!lista || lista.length === 0) return null
-  const atual = lista.find((r) => r.is_active)
-  const valor = atual ? atual.amount : Math.max(...lista.map((r) => r.amount))
+  const atual = lista.find((recompensa) => recompensa.is_active)
+  const valor = atual
+    ? atual.amount
+    : Math.max(...lista.map((recompensa) => recompensa.amount))
   return valor > 0 ? valor : null
 }
 
 // Uma personagem pode ter várias afiliações (ex.: Luffy: "Four Emperors" e "Straw Hat Pirates").
 // Para a tripulação escolhemos a atual que seja de piratas; se não houver, a primeira atual.
 function paraTripulacao(lista: AfiliacaoDaApi[] | null | undefined): string | null {
-  const atuais = (lista ?? []).filter((a) => a.is_active)
-  const piratas = atuais.find((a) => a.name.en.includes('Pirates'))
+  const atuais = (lista ?? []).filter((afiliacao) => afiliacao.is_active)
+  const piratas = atuais.find((afiliacao) => afiliacao.name.en.includes('Pirates'))
   return (piratas ?? atuais[0])?.name.en ?? null
 }
 
 function paraFruta(lista: FrutaDaApi[] | null | undefined): FrutaDoDiabo | null {
-  const fruta = (lista ?? []).find((f) => f.is_active) ?? lista?.[0]
+  const fruta = (lista ?? []).find((item) => item.is_active) ?? lista?.[0]
   if (!fruta) return null
+
   return {
     nome: fruta.name.en,
     nomeJapones: fruta.name.romaji ?? null,
@@ -91,6 +97,7 @@ function paraPersonagem(p: PersonagemDaApi): Personagem {
   return {
     id: p.id,
     nome: p.name.en,
+    nomeJapones: [p.name.jp, p.name.romaji].filter((parte) => parte).join(' · ') || null,
     estado: paraEstado(p.status),
     raca: p.races?.[0]?.name.en ?? null,
     idade: p.age ? `${p.age} anos` : null,
@@ -99,6 +106,8 @@ function paraPersonagem(p: PersonagemDaApi): Personagem {
     tripulacao: paraTripulacao(p.affiliations),
     fruta: paraFruta(p.devil_fruits),
     imagem: p.image_url ?? null,
+    primeiroCapitulo: p.first_chapter ?? null,
+    primeiroEpisodio: p.first_episode ?? null,
   }
 }
 
@@ -123,7 +132,7 @@ export async function obterPersonagens(sinal: AbortSignal): Promise<Personagem[]
 
   while (!acabou) {
     const paginas = [pagina, pagina + 1, pagina + 2, pagina + 3]
-    const resultados = await Promise.all(paginas.map((n) => pedirPagina(n, sinal)))
+    const resultados = await Promise.all(paginas.map((numero) => pedirPagina(numero, sinal)))
 
     for (const lote of resultados) {
       todas.push(...lote)
@@ -145,6 +154,10 @@ export async function obterPersonagem(id: string, sinal: AbortSignal): Promise<P
     throw new Error(`Erro no pedido: ${resposta.status}`)
   }
 
-  const dados: PersonagemDaApi = await resposta.json()
+  const dados: PersonagemDaApi | null = await resposta.json()
+  if (dados === null) {
+    throw new Error('Esta personagem não existe.')
+  }
+
   return paraPersonagem(dados)
 }
