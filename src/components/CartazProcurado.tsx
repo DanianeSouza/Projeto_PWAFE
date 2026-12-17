@@ -15,7 +15,7 @@ export default function CartazProcurado({ personagem }: CartazProcuradoProps) {
       <span aria-hidden="true" className="absolute left-1/2 top-3 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-stone-800 bg-stone-500" />
       <p className="font-bangers text-5xl leading-none tracking-wider text-stone-900 sm:text-6xl">PROCURADO</p>
       <div className="my-5 grid place-items-center rounded-sm border-2 border-stone-800 bg-amber-50 py-8">
-        <Avatar nome={personagem.nome} tamanho="grande" />
+        <Avatar nome={personagem.nome} imagem={personagem.imagem} tamanho="grande" />
       </div>
       <figcaption>
         <p className="font-pirata text-4xl leading-tight text-stone-900">{personagem.nome}</p>

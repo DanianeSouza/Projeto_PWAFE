@@ -15,10 +15,13 @@ type DetalhePageProps = {
   aoAlternarFavorito: (personagem: Personagem) => void
 }
 
+// Formato de um UUID: 8-4-4-4-12 caracteres hexadecimais.
+const FORMATO_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
 // Ecrã de detalhe (rota "/personagens/:id").
 // Responsável: Daniane Souza (card #3).
 export default function DetalhePage({ favoritos, aoAlternarFavorito }: DetalhePageProps) {
-  // O id vem do endereço, sempre como texto: "/personagens/12" dá id = "12".
+  // O id vem do endereço, como texto: "/personagens/7cc1d5ca-..." dá id = "7cc1d5ca-...".
   const { id } = useParams()
 
   // Os três estados de qualquer pedido (T04): a carregar, erro e dados.
@@ -34,13 +37,13 @@ export default function DetalhePage({ favoritos, aoAlternarFavorito }: DetalhePa
     async function carregar() {
       setACarregar(true)
       setErro(null)
-      const numero = Number(id)
       try {
-        // Um endereço como "/personagens/abc" não é um número: nem vale a pena pedir.
-        if (!Number.isInteger(numero) || numero <= 0) {
+        // Os ids da API são códigos (UUID) como "7cc1d5ca-fb8c-46d4-b521-521fc7b28b3c".
+        // Um endereço como "/personagens/abc" não tem esse formato: nem vale a pena pedir.
+        if (!id || !FORMATO_ID.test(id)) {
           throw new Error('Esse endereço não corresponde a nenhuma personagem.')
         }
-        const dados = await obterPersonagem(numero, controlador.signal)
+        const dados = await obterPersonagem(id, controlador.signal)
         setPersonagem(dados)
       } catch (falha) {
         if (controlador.signal.aborted) return
@@ -57,7 +60,7 @@ export default function DetalhePage({ favoritos, aoAlternarFavorito }: DetalhePa
   // Lista de [rótulo, valor] para a ficha. null aparece como "Desconhecido".
   const ficha: [string, string | null][] = personagem
     ? [
-        ['Cargo', personagem.cargo],
+        ['Raça', personagem.raca],
         ['Idade', personagem.idade],
         ['Altura', personagem.altura],
         ['Tripulação', personagem.tripulacao],
@@ -104,9 +107,25 @@ export default function DetalhePage({ favoritos, aoAlternarFavorito }: DetalhePa
             {/* Renderização condicional: nem todas as personagens têm fruta do diabo. */}
             {personagem.fruta && (
               <Seccao titulo="Fruta do diabo">
-                <p className="font-pirata text-2xl text-stone-900">{personagem.fruta.nome}</p>
-                {personagem.fruta.tipo && <Etiqueta texto={personagem.fruta.tipo} variante="destaque" />}
-                {personagem.fruta.descricao && <p className="mt-3 text-stone-700">{personagem.fruta.descricao}</p>}
+                <div className="flex items-center gap-5">
+                  {/* A imagem da fruta também vem da API. */}
+                  {personagem.fruta.imagem && (
+                    <img
+                      src={personagem.fruta.imagem}
+                      alt={`Imagem da ${personagem.fruta.nome}`}
+                      // Se a imagem não carregar, esconde-a (em vez de mostrar o ícone de imagem partida).
+                      onError={(evento) => (evento.currentTarget.style.display = 'none')}
+                      className="h-24 w-24 shrink-0 object-contain"
+                    />
+                  )}
+                  <div>
+                    <p className="font-pirata text-2xl text-stone-900">{personagem.fruta.nome}</p>
+                    {personagem.fruta.nomeJapones && (
+                      <p className="mb-2 text-sm font-bold italic text-stone-500">{personagem.fruta.nomeJapones}</p>
+                    )}
+                    {personagem.fruta.tipo && <Etiqueta texto={personagem.fruta.tipo} variante="destaque" />}
+                  </div>
+                </div>
               </Seccao>
             )}
           </div>

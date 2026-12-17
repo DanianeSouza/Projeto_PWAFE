@@ -40,7 +40,7 @@ sm:px-8"
               to={`/personagens/${p.id}`}
               className="group flex flex-col items-center text-center"
             >
-              <Avatar nome={p.nome} />
+              <Avatar nome={p.nome} imagem={p.imagem} />
               <span className="mt-2 max-w-full truncate font-pirata text-lg sm:text-2xl">
                 {p.nome}
               </span>
