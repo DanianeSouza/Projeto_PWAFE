@@ -7,7 +7,7 @@ Enciclopédia One Piece · PWAFE 2026/27
 | Actor | Tipo | Descrição |
 |---|---|---|
 | **Utilizador** | Principal | Pessoa que usa a aplicação no navegador, no computador ou no telemóvel. Não há autenticação (o enunciado não a pede). |
-| **API One Piece** | Secundário (sistema externo) | api-onepiece.com: interface de programação pública, sem chave e só de leitura, que fornece a lista e o detalhe das personagens. |
+| **API One Piece** | Secundário (sistema externo) | onepieceapi.com: interface de programação pública, gratuita, sem chave e só de leitura, que fornece a lista e o detalhe das personagens, com imagens. |
 
 ## Lista de casos de uso
 
@@ -53,7 +53,7 @@ Ficheiro editável: [`diagramas/casos-de-uso.drawio`](diagramas/casos-de-uso.dra
 - **Fluxo principal:**
   1. O utilizador abre a aplicação (rota `/`).
   2. O sistema mostra "A consultar os registos..." e pede as personagens à API (UC09).
-  3. O sistema mostra o pódio dos mais procurados (UC12) e a grelha com as primeiras 24 personagens. Cada cartão tem avatar (iniciais), nome, estado, tripulação, recompensa e nível de perigo.
+  3. O sistema mostra o pódio dos mais procurados (UC12) e a grelha com as primeiras 24 personagens. Cada cartão tem o retrato (ou as iniciais, se não houver imagem), nome, raça, estado, tripulação, recompensa e nível de perigo.
 - **Fluxos alternativos:**
   - 2a. O pedido falha (rede ou `resposta.ok` falso): o sistema mostra "Mar revolto!" e a mensagem de erro, com o código devolvido.
 - **Pós-condição:** a lista está visível, ou há uma mensagem de erro.

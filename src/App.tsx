@@ -27,7 +27,7 @@ export default function App() {
 
 
     // Remove pelo id. filter cria um array NOVO (o estado nunca se altera à mão).
-    function removerFavorito(id: number) {
+    function removerFavorito(id: string) {
         setFavoritos((atuais) => atuais.filter((p) => p.id !== id))
     }
 

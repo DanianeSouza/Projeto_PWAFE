@@ -9,7 +9,7 @@ import type { NotaPessoal, Personagem } from '../types'
 
 type MinhaListaPageProps = {
     favoritos: Personagem[]
-    aoRemover: (id: number) => void
+    aoRemover: (id: string) => void
     notas: NotaPessoal[]
     aoGuardarNota: (nota: NotaPessoal) => void
     aoRemoverNota: (id: number) => void

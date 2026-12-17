@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import { iniciais } from '../utils/formatar'
 
 type AvatarProps = {
   nome: string
+  imagem?: string | null // URL do retrato que vem da API
   tamanho?: 'pequeno' | 'grande'
 }
 
@@ -25,12 +27,30 @@ function corDoNome(nome: string): string {
   return CORES[soma % CORES.length]
 }
 
-export default function Avatar({ nome, tamanho = 'pequeno' }: AvatarProps) {
+// Retrato da personagem. Se a API não tiver imagem, ou se a imagem não carregar,
+// mostra as iniciais num círculo colorido.
+export default function Avatar({ nome, imagem, tamanho = 'pequeno' }: AvatarProps) {
+  // Guarda o URL da imagem que falhou (onError), para mostrar as iniciais no lugar dela.
+  const [falhou, setFalhou] = useState<string | null>(null)
+  const classes = `shrink-0 rounded-full border-[3px] border-stone-800 sombra-botao ${TAMANHOS[tamanho]}`
+
+  if (imagem && falhou !== imagem) {
+    return (
+      <img
+        src={imagem}
+        alt={`Retrato de ${nome}`}
+        loading="lazy"
+        onError={() => setFalhou(imagem)}
+        className={`${classes} bg-amber-100 object-cover object-top`}
+      />
+    )
+  }
+
   return (
     <div
       role="img"
       aria-label={`Avatar de ${nome}`}
-      className={`grid shrink-0 place-items-center rounded-full border-[3px] border-stone-800 font-bangers tracking-wider text-white sombra-botao ${corDoNome(nome)} ${TAMANHOS[tamanho]}`}
+      className={`${classes} grid place-items-center font-bangers tracking-wider text-white ${corDoNome(nome)}`}
     >
       {iniciais(nome)}
     </div>

@@ -21,7 +21,7 @@ export default function CartaoPersonagem({ personagem, naLista, aoAlternar }: Ca
     return (
      <article className="flex min-h-80 flex-col rounded-2xl border-2 border-stone-800 bg-amber-50 p-5 sombra-papel transition-all duration-200 hover:-translate-y-1 hover:-rotate-1 hover:shadow-[8px_9px_0_var(--color-stone-800)]">
         <div className="flex items-start justify-between gap-2">
-         <Avatar nome={personagem.nome} />
+         <Avatar nome={personagem.nome} imagem={personagem.imagem} />
          <BotaoFavorito naLista={naLista} aoCarregar={aoAlternar} compacto />
         </div>
 
@@ -29,7 +29,7 @@ export default function CartaoPersonagem({ personagem, naLista, aoAlternar }: Ca
         <Link to={`/personagens/${personagem.id}`} className="mt-4 block hover:underline">
          <h3 className="font-pirata text-3xl leading-tight text-stone-900">{personagem.nome}</h3>
         </Link>
-        {personagem.cargo && <p className="mt-1 text-sm font-bold text-stone-500">{personagem.cargo}</p>}
+        {personagem.raca && <p className="mt-1 text-sm font-bold text-stone-500">{personagem.raca}</p>}
 
 
         <div className="mt-3">

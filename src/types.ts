@@ -1,29 +1,31 @@
 // Tipos do domínio da aplicação (tema: One Piece).
 // Estes são os NOSSOS tipos. O formato em que a API devolve os dados
-// (api-onepiece.com) fica em src/services/api.ts e é convertido para estes
+// (onepieceapi.com) fica em src/services/api.ts e é convertido para estes
 // tipos, como na PL04. Os componentes nunca vêem o formato da API.
 
 // Lista fechada de valores (como a Categoria da PL02).
-// A API escreve o estado de várias maneiras ("vivant", "living", "alive"...);
+// A API escreve o estado em inglês ("Alive", "Deceased", "Unknown");
 // o api.ts arruma tudo nestes três valores.
 export type EstadoPersonagem = 'vivo' | 'morto' | 'desconhecido'
 
 export type FrutaDoDiabo = {
-  nome: string // ex.: "Gomu Gomu no Mi"
-  tipo: string // ex.: "Paramecia", "Logia", "Zoan"
-  descricao: string
+  nome: string // ex.: "Human-Human Fruit"
+  nomeJapones: string | null // ex.: "Hito Hito no Mi"
+  tipo: string // ex.: "Paramecia", "Logia", "Zoan Mythical"
+  imagem: string | null // URL da imagem da fruta
 }
 
 export type Personagem = {
-  id: number
+  id: string // a API usa códigos (UUID), ex.: "7cc1d5ca-fb8c-46d4-b521-521fc7b28b3c"
   nome: string
   estado: EstadoPersonagem
-  cargo: string | null // ex.: "Captain"
+  raca: string | null // ex.: "Humans"
   idade: string | null // ex.: "19 anos"
-  altura: string | null // ex.: "174cm"
+  altura: string | null // ex.: "174 cm"
   recompensa: number | null // em berries; null quando a API não tem
-  tripulacao: string | null // ex.: "The Chapeau de Paille crew"
+  tripulacao: string | null // ex.: "Straw Hat Pirates"
   fruta: FrutaDoDiabo | null // null quando não comeu nenhuma
+  imagem: string | null // URL do retrato da personagem
 }
 
 // Valor do filtro: um dos estados ou "todos".
@@ -32,7 +34,7 @@ export type FiltroEstado = EstadoPersonagem | 'todos'
 // Registo criado pelo utilizador no formulário (requisito 4 do enunciado).
 export type NotaPessoal = {
   id: number
-  personagemId: number
+  personagemId: string
   nomePersonagem: string
   classificacao: number // 1 a 5
   comentario: string
