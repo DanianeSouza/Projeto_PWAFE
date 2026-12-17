@@ -13,7 +13,7 @@ Em React com funções não há classes no sentido clássico. O diagrama mostra 
 2. **Componentes:** páginas e componentes com as **props** (`+`) e o **estado** (`#`, `useState`). O losango liga cada componente aos que desenha dentro de si. O estado da lista pessoal e das notas vive no `App` e desce por props, porque o enunciado não permite Context API (T03, "quando o estado tem de subir").
 
 Notas:
-- A API não tem fotografias das personagens. O componente `Avatar` mostra as iniciais do nome (como o Avatar da T02).
+- O componente `Avatar` mostra o retrato que vem da API (`imagem`). Se não houver imagem, ou se não carregar (`onError`), mostra as iniciais do nome (como o Avatar da T02).
 - `Recompensa` formata o valor em berries, como o `Preco` da PL02.
 - `BotaoFavorito` é o mesmo botão de coração no cartão (versão compacta) e no detalhe (versão com texto).
 - Os componentes dos cards extra também estão no diagrama: `MaisProcurados` (#21), `NivelPerigo` (#22), `EstatisticasTripulacao` (#22), `CartazProcurado` e `AleatoriaPage` (#23). O botão "Mostrar mais" (#20) é estado da `ListagemPage` (`quantos`).
