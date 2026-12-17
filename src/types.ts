@@ -10,20 +10,25 @@ export type EstadoPersonagem = 'vivo' | 'morto' | 'desconhecido'
 
 export type FrutaDoDiabo = {
   nome: string // ex.: "Gomu Gomu no Mi"
+  nomeJapones: string | null
   tipo: string // ex.: "Paramecia", "Logia", "Zoan"
-  descricao: string
+  imagem: string | null
 }
 
 export type Personagem = {
-  id: number
+  id: string
   nome: string
+  nomeJapones: string | null
   estado: EstadoPersonagem
-  cargo: string | null // ex.: "Captain"
+  raca: string | null
   idade: string | null // ex.: "19 anos"
-  altura: string | null // ex.: "174cm"
+  altura: string | null // ex.: "174 cm"
   recompensa: number | null // em berries; null quando a API não tem
   tripulacao: string | null // ex.: "The Chapeau de Paille crew"
   fruta: FrutaDoDiabo | null // null quando não comeu nenhuma
+  imagem: string | null
+  primeiroCapitulo: number | null
+  primeiroEpisodio: number | null
 }
 
 // Valor do filtro: um dos estados ou "todos".
@@ -32,7 +37,7 @@ export type FiltroEstado = EstadoPersonagem | 'todos'
 // Registo criado pelo utilizador no formulário (requisito 4 do enunciado).
 export type NotaPessoal = {
   id: number
-  personagemId: number
+  personagemId: string
   nomePersonagem: string
   classificacao: number // 1 a 5
   comentario: string

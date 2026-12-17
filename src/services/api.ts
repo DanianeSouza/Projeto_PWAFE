@@ -1,90 +1,137 @@
 import type { EstadoPersonagem, FrutaDoDiabo, Personagem } from '../types'
 
-const URL_BASE = 'https://api.api-onepiece.com/v2/characters/en'
+const URL_BASE = 'https://www.onepieceapi.com/api/characters'
+const POR_PEDIDO = 100
+
+type NomeDaApi = {
+  en: string
+  jp?: string | null
+  romaji?: string | null
+}
+
+type RecompensaDaApi = {
+  amount: number
+  is_active: boolean
+}
 
 type FrutaDaApi = {
-  name: string
+  name: NomeDaApi
   type: string
-  description?: string | null
+  sub_type?: string | null
+  image_url?: string | null
+  is_active: boolean
+}
+
+type AfiliacaoDaApi = {
+  name: { en: string }
+  is_active: boolean
+}
+
+type RacaDaApi = {
+  name: { en: string }
 }
 
 type PersonagemDaApi = {
-  id: number
-  name: string
-  job?: string | null
-  size?: string | null
-  age?: string | null
-  bounty?: string | null
+  id: string
+  name: NomeDaApi
   status?: string | null
-  crew?: { name: string } | null
-  fruit?: FrutaDaApi | null
+  age?: number | null
+  height?: number | null
+  image_url?: string | null
+  bounties?: RecompensaDaApi[] | null
+  devil_fruits?: FrutaDaApi[] | null
+  affiliations?: AfiliacaoDaApi[] | null
+  races?: RacaDaApi[] | null
+  first_chapter?: number | null
+  first_episode?: number | null
 }
 
-type TalvezTexto = string | null | undefined
-
-const VIVO = ['alive', 'living', 'vivant', 'vivante']
-const MORTO = ['dead', 'deceased', 'décédé', 'décédée', 'mort', 'morte']
-
-function paraEstado(status: TalvezTexto): EstadoPersonagem {
+function paraEstado(status: string | null | undefined): EstadoPersonagem {
   const texto = (status ?? '').trim().toLowerCase()
-  if (VIVO.includes(texto)) return 'vivo'
-  if (MORTO.includes(texto)) return 'morto'
+  if (texto === 'alive') return 'vivo'
+  if (texto === 'deceased') return 'morto'
   return 'desconhecido'
 }
 
-function paraRecompensa(bounty: TalvezTexto): number | null {
-  const digitos = (bounty ?? '').replace(/\D/g, '')
-  const valor = Number(digitos)
+function paraRecompensa(lista: RecompensaDaApi[] | null | undefined): number | null {
+  if (!lista?.length) return null
+  const atual = lista.find((recompensa) => recompensa.is_active)
+  const valor = atual
+    ? atual.amount
+    : Math.max(...lista.map((recompensa) => recompensa.amount))
   return valor > 0 ? valor : null
 }
 
-function paraTexto(valor: TalvezTexto): string | null {
-  const texto = (valor ?? '').trim()
-  return texto === '' ? null : texto
+function paraTripulacao(lista: AfiliacaoDaApi[] | null | undefined): string | null {
+  const atuais = (lista ?? []).filter((afiliacao) => afiliacao.is_active)
+  const piratas = atuais.find((afiliacao) => afiliacao.name.en.includes('Pirates'))
+  return (piratas ?? atuais[0])?.name.en ?? null
 }
 
-function paraIdade(age: TalvezTexto): string | null {
-  const texto = paraTexto(age)
-  return texto === null ? null : texto.replace(/\bans\b/, 'anos')
-}
+function paraFruta(lista: FrutaDaApi[] | null | undefined): FrutaDoDiabo | null {
+  const fruta = (lista ?? []).find((item) => item.is_active) ?? lista?.[0]
+  if (!fruta) return null
 
-function paraFruta(fruit: FrutaDaApi | null | undefined): FrutaDoDiabo | null {
-  if (!fruit) return null
   return {
-    nome: fruit.name,
-    tipo: fruit.type,
-    descricao: fruit.description ?? '',
+    nome: fruta.name.en,
+    nomeJapones: fruta.name.romaji ?? null,
+    tipo: fruta.sub_type ? `${fruta.type} ${fruta.sub_type}` : fruta.type,
+    imagem: fruta.image_url ?? null,
   }
 }
 
 function paraPersonagem(p: PersonagemDaApi): Personagem {
   return {
     id: p.id,
-    nome: p.name,
+    nome: p.name.en,
+    nomeJapones: [p.name.jp, p.name.romaji].filter((parte) => parte).join(' · ') || null,
     estado: paraEstado(p.status),
-    cargo: paraTexto(p.job),
-    idade: paraIdade(p.age),
-    altura: paraTexto(p.size),
-    recompensa: paraRecompensa(p.bounty),
-    tripulacao: p.crew?.name ?? null,
-    fruta: paraFruta(p.fruit),
+    raca: p.races?.[0]?.name.en ?? null,
+    idade: p.age ? `${p.age} anos` : null,
+    altura: p.height ? `${p.height} cm` : null,
+    recompensa: paraRecompensa(p.bounties),
+    tripulacao: paraTripulacao(p.affiliations),
+    fruta: paraFruta(p.devil_fruits),
+    imagem: p.image_url ?? null,
+    primeiroCapitulo: p.first_chapter ?? null,
+    primeiroEpisodio: p.first_episode ?? null,
   }
 }
 
-export async function obterPersonagens(sinal: AbortSignal): Promise<Personagem[]> {
-  const resposta = await fetch(URL_BASE, { signal: sinal })
-
+async function pedirPagina(pagina: number, sinal: AbortSignal): Promise<PersonagemDaApi[]> {
+  const resposta = await fetch(`${URL_BASE}?limit=${POR_PEDIDO}&page=${pagina}`, {
+    signal: sinal,
+  })
   if (!resposta.ok) {
     throw new Error(`Erro no pedido: ${resposta.status}`)
   }
-
-  const dados: PersonagemDaApi[] = await resposta.json()
-  return dados.map(paraPersonagem)
+  return resposta.json()
 }
 
-export async function obterPersonagem(id: number, sinal: AbortSignal): Promise<Personagem> {
-  const resposta = await fetch(`${URL_BASE}/${id}`, { signal: sinal })
+export async function obterPersonagens(sinal: AbortSignal): Promise<Personagem[]> {
+  const todas: PersonagemDaApi[] = []
+  let pagina = 1
+  let acabou = false
 
+  while (!acabou) {
+    const paginas = [pagina, pagina + 1, pagina + 2, pagina + 3]
+    const resultados = await Promise.all(paginas.map((numero) => pedirPagina(numero, sinal)))
+
+    for (const lote of resultados) {
+      todas.push(...lote)
+      if (lote.length < POR_PEDIDO) acabou = true
+    }
+    pagina += paginas.length
+  }
+
+  return todas.map(paraPersonagem)
+}
+
+export async function obterPersonagem(id: string, sinal: AbortSignal): Promise<Personagem> {
+  const resposta = await fetch(`${URL_BASE}/${encodeURIComponent(id)}`, { signal: sinal })
+  if (resposta.status === 404) {
+    throw new Error('Esta personagem não existe.')
+  }
   if (!resposta.ok) {
     throw new Error(`Erro no pedido: ${resposta.status}`)
   }
