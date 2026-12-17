@@ -41,7 +41,7 @@ export default function FormularioNota({ personagens, aoGuardar }: FormularioNot
         setGuardada(false)
         if (Object.keys(novos).length > 0) return
 
-        const escolhida = personagens.find((personagem) => personagem.id === Number(personagemId))
+        const escolhida = personagens.find((personagem) => personagem.id === personagemId)
         if (!escolhida) return
 
         aoGuardar({
