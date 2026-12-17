@@ -4,7 +4,7 @@ Trabalho prático da unidade curricular **Programação Web Avançada para Front
 
 Aplicação web em React que obtém as personagens de One Piece de uma API pública e permite pesquisá-las por nome, filtrá-las por estado, ver o detalhe de cada uma e guardá-las numa lista pessoal com notas.
 
-> 🚧 Em desenvolvimento · Entrega: 17/12/2026 · Apresentação: 18/12/2026
+> Entrega: 17/12/2026 · Apresentação: 18/12/2026
 
 ## Tema e API
 
@@ -18,10 +18,10 @@ Aplicação web em React que obtém as personagens de One Piece de uma API públ
 
 | Elemento | N.º | Responsável por | Cards |
 |---|---|---|---|
-| Daniane Souza | 2025055 | Estrutura do projeto, rotas e layout, página de detalhe, README | #1 a #4 |
-| Diogo Santos | 2025001 | Camada de serviço (`api.ts`), listagem com os três estados, cartões, avatar, recompensa e etiquetas | #5 a #8 |
-| Daniel Souza | 2025057 | Pesquisa por nome, filtro por estado, contador de resultados, ordenação | #9 a #12 |
-| Guilherme Gomes | 2025132 | Lista pessoal (adicionar e remover), página "A minha lista", formulário de notas | #13 a #16 |
+| Daniane Souza | 2025055 | Estrutura do projeto, tema visual, rotas e layout, página de detalhe com cartaz "Procurado", "Lançar a bússola", README | #1 a #4, #23 |
+| Diogo Santos | 2025001 | Camada de serviço (`api.ts`), listagem com os três estados, cartões, avatar, recompensa e etiquetas, "Mostrar mais" | #5 a #8, #20 |
+| Daniel Souza | 2025057 | Pesquisa por nome, filtro por estado, contador de resultados, ordenação, pódio "Os Mais Procurados" | #9 a #12, #21 |
+| Guilherme Gomes | 2025132 | Lista pessoal (adicionar e remover), página "A minha lista", formulário de notas, nível de perigo e estatísticas da tripulação | #13 a #16, #22 |
 
 - **Quadro de tarefas:** [GitHub Project "Enciclopédia One Piece"](https://github.com/users/DanianeSouza/projects/5)
 - **Divisão detalhada:** [`docs/divisao-tarefas.md`](docs/divisao-tarefas.md)
@@ -56,6 +56,7 @@ Abrir o endereço indicado no terminal (normalmente http://localhost:5173).
 src/
 ├─ components/   componentes reutilizáveis (Layout, Cabecalho, Seccao, ...)
 ├─ pages/        um componente por rota
+├─ utils/        funções puras: formatar, filtrar e ordenar, estado, nível de perigo
 ├─ services/     api.ts: o único sítio que faz fetch e converte os dados da API
 ├─ types.ts      tipos do domínio (Personagem, FrutaDoDiabo, NotaPessoal, ...)
 ├─ App.tsx       rotas e estado da lista pessoal
@@ -72,31 +73,41 @@ docs/
 |---|---|
 | `/` | Listagem com pesquisa, filtro e ordenação |
 | `/personagens/:id` | Detalhe de uma personagem |
-| `/minha-lista` | Lista pessoal e notas |
+| `/minha-lista` | Lista pessoal, estatísticas e notas |
+| `/aleatoria` | Escolhe uma personagem ao acaso e abre o detalhe dela |
 | `*` | Página não encontrada |
 
 ## Funcionalidades
 
+**Pedidas no enunciado**
+
 - [x] Projeto base com Vite, React 19, TypeScript e Tailwind CSS v4
 - [x] Três rotas com React Router e página 404
-- [ ] Listagem obtida da API com `useEffect` e `fetch`
-- [ ] Estados de carregamento, erro e dados
-- [ ] Detalhe da personagem obtido pelo identificador
-- [ ] Pesquisa por nome (input controlado)
-- [ ] Filtro por estado, a funcionar em conjunto com a pesquisa
-- [ ] Contador de resultados e mensagem sem resultados
-- [ ] Ordenação por nome
-- [ ] Adicionar e remover personagens da lista pessoal
-- [ ] Formulário de nota pessoal com validação e confirmação
-- [ ] Interface responsiva (telemóvel e computador)
+- [x] Listagem obtida da API com `useEffect` e `fetch`, através da camada de serviço
+- [x] Estados de carregamento, erro e dados (com `AbortController`)
+- [x] Detalhe da personagem obtido pelo identificador
+- [x] Pesquisa por nome (input controlado)
+- [x] Filtro por estado, a funcionar em conjunto com a pesquisa
+- [x] Contador de resultados e mensagem sem resultados
+- [x] Ordenação por nome (A–Z, Z–A) e botão para limpar os filtros
+- [x] Adicionar e remover personagens da lista pessoal (contador no menu)
+- [x] Formulário de nota pessoal com validação e confirmação
+- [x] Interface responsiva (telemóvel e computador)
+
+**Extras**
+
+- [x] "Mostrar mais": a listagem mostra 24 personagens de cada vez (#20)
+- [x] Pódio "Os Mais Procurados" com as três maiores recompensas (#21)
+- [x] Nível de perigo calculado a partir da recompensa e estatísticas da tripulação (#22)
+- [x] "Lançar a bússola": abre uma personagem ao acaso; cartaz "Procurado" no detalhe (#23)
 
 ## Documentação
 
 | Documento | Conteúdo |
 |---|---|
-| [Casos de uso](docs/casos-de-uso.md) | Actores, 9 casos de uso, especificação e diagrama |
+| [Casos de uso](docs/casos-de-uso.md) | Actores, 14 casos de uso (UC11 a UC14 são os extras), especificação e diagrama |
 | [Diagrama de classes](docs/diagrama-classes.md) | Tipos do domínio, serviço da API e componentes |
-| [Diagramas de sequência](docs/diagramas-sequencia.md) | Carregar a listagem e guardar uma nota |
+| [Diagramas de sequência](docs/diagramas-sequencia.md) | Carregar a listagem, guardar uma nota e lançar a bússola |
 | [Divisão de tarefas](docs/divisao-tarefas.md) | Quem faz o quê, calendário e cards |
 | [Como contribuir](CONTRIBUTING.md) | Ramos, commits e pull requests |
 
@@ -107,5 +118,4 @@ Conforme a secção I do enunciado:
 | Parte | Ferramenta | Como foi usada |
 |---|---|---|
 | Estrutura inicial, documentação (casos de uso, diagramas, divisão de tarefas) e prompts de design | Claude (Anthropic) | Gerou uma primeira versão a partir do enunciado e das aulas; revista e ajustada pelo grupo |
-
-_Cada elemento acrescenta aqui as partes em que usou IA._
+| Código das funcionalidades e dos extras | Claude (Anthropic) | Propôs o código de cada card, dividido em commits pequenos e com explicações, usando só a matéria das aulas; cada elemento estudou, testou e submeteu a sua parte por pull request |
