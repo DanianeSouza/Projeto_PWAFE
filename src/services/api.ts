@@ -1,7 +1,13 @@
 import type { EstadoPersonagem, FrutaDoDiabo, Personagem } from '../types'
 
+// One Piece API (https://www.onepieceapi.com): pública, gratuita e sem chave.
+// Traz os dados e também a imagem de cada personagem e de cada fruta do diabo.
 const URL_BASE = 'https://www.onepieceapi.com/api/characters'
+
+// A API devolve no máximo 100 personagens por pedido (paginação).
 const POR_PEDIDO = 100
+
+// ---- Formato em que a API devolve os dados (só os campos que usamos) ----
 
 type NomeDaApi = {
   en: string
@@ -46,6 +52,8 @@ type PersonagemDaApi = {
   first_episode?: number | null
 }
 
+// ---- Conversão do formato da API para os nossos tipos (como na PL04) ----
+
 function paraEstado(status: string | null | undefined): EstadoPersonagem {
   const texto = (status ?? '').trim().toLowerCase()
   if (texto === 'alive') return 'vivo'
@@ -53,8 +61,10 @@ function paraEstado(status: string | null | undefined): EstadoPersonagem {
   return 'desconhecido'
 }
 
+// A API guarda o histórico de recompensas; usamos a atual (is_active)
+// ou, se não houver nenhuma ativa, a maior de todas.
 function paraRecompensa(lista: RecompensaDaApi[] | null | undefined): number | null {
-  if (!lista?.length) return null
+  if (!lista || lista.length === 0) return null
   const atual = lista.find((recompensa) => recompensa.is_active)
   const valor = atual
     ? atual.amount
@@ -62,6 +72,8 @@ function paraRecompensa(lista: RecompensaDaApi[] | null | undefined): number | n
   return valor > 0 ? valor : null
 }
 
+// Uma personagem pode ter várias afiliações (ex.: Luffy: "Four Emperors" e "Straw Hat Pirates").
+// Para a tripulação escolhemos a atual que seja de piratas; se não houver, a primeira atual.
 function paraTripulacao(lista: AfiliacaoDaApi[] | null | undefined): string | null {
   const atuais = (lista ?? []).filter((afiliacao) => afiliacao.is_active)
   const piratas = atuais.find((afiliacao) => afiliacao.name.en.includes('Pirates'))
@@ -75,6 +87,7 @@ function paraFruta(lista: FrutaDaApi[] | null | undefined): FrutaDoDiabo | null 
   return {
     nome: fruta.name.en,
     nomeJapones: fruta.name.romaji ?? null,
+    // ex.: "Zoan" + "Mythical" = "Zoan Mythical"
     tipo: fruta.sub_type ? `${fruta.type} ${fruta.sub_type}` : fruta.type,
     imagem: fruta.image_url ?? null,
   }
@@ -98,16 +111,20 @@ function paraPersonagem(p: PersonagemDaApi): Personagem {
   }
 }
 
+// ---- Pedidos ----
+
 async function pedirPagina(pagina: number, sinal: AbortSignal): Promise<PersonagemDaApi[]> {
-  const resposta = await fetch(`${URL_BASE}?limit=${POR_PEDIDO}&page=${pagina}`, {
-    signal: sinal,
-  })
+  const resposta = await fetch(`${URL_BASE}?limit=${POR_PEDIDO}&page=${pagina}`, { signal: sinal })
+
   if (!resposta.ok) {
     throw new Error(`Erro no pedido: ${resposta.status}`)
   }
+
   return resposta.json()
 }
 
+// Pede todas as páginas, 4 de cada vez (Promise.all), até chegar uma página incompleta:
+// isso quer dizer que chegámos ao fim da lista.
 export async function obterPersonagens(sinal: AbortSignal): Promise<Personagem[]> {
   const todas: PersonagemDaApi[] = []
   let pagina = 1
@@ -129,6 +146,7 @@ export async function obterPersonagens(sinal: AbortSignal): Promise<Personagem[]
 
 export async function obterPersonagem(id: string, sinal: AbortSignal): Promise<Personagem> {
   const resposta = await fetch(`${URL_BASE}/${encodeURIComponent(id)}`, { signal: sinal })
+
   if (resposta.status === 404) {
     throw new Error('Esta personagem não existe.')
   }

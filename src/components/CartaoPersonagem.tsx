@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link } from 'react-router'
 import type { Personagem } from '../types'
 import { TEXTO_ESTADO, VARIANTE_ESTADO } from '../utils/estado'
@@ -19,23 +18,10 @@ export default function CartaoPersonagem({
   naLista,
   aoAlternar,
 }: CartaoPersonagemProps) {
-  const [erroImagem, setErroImagem] = useState(false)
-
   return (
     <article className="flex min-h-80 flex-col rounded-2xl border-2 border-stone-800 bg-amber-50 p-5 sombra-papel transition-all duration-200 hover:-translate-y-1 hover:-rotate-1 hover:shadow-[8px_9px_0_var(--color-stone-800)]">
       <div className="flex items-start justify-between gap-2">
-        <div className="flex h-40 w-40 shrink-0 items-center justify-center">
-          {personagem.imagem && !erroImagem ? (
-            <img
-              src={personagem.imagem}
-              alt={`Retrato de ${personagem.nome}`}
-              onError={() => setErroImagem(true)}
-              className="h-40 w-40 rounded-full border-2 border-stone-800 bg-amber-100 object-cover"
-            />
-          ) : (
-            <Avatar nome={personagem.nome} tamanho="grande" />
-          )}
-        </div>
+        <Avatar nome={personagem.nome} imagem={personagem.imagem} tamanho="grande" />
         <BotaoFavorito naLista={naLista} aoCarregar={aoAlternar} compacto />
       </div>
 

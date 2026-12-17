@@ -1,10 +1,10 @@
 // Tipos do domínio da aplicação (tema: One Piece).
 // Estes são os NOSSOS tipos. O formato em que a API devolve os dados
-// (api-onepiece.com) fica em src/services/api.ts e é convertido para estes
+// (onepieceapi.com) fica em src/services/api.ts e é convertido para estes
 // tipos, como na PL04. Os componentes nunca vêem o formato da API.
 
 // Lista fechada de valores (como a Categoria da PL02).
-// A API escreve o estado de várias maneiras ("vivant", "living", "alive"...);
+// A API escreve o estado em inglês ("Alive", "Deceased", "Unknown");
 // o api.ts arruma tudo nestes três valores.
 export type EstadoPersonagem = 'vivo' | 'morto' | 'desconhecido'
 
@@ -24,7 +24,7 @@ export type Personagem = {
   idade: string | null // ex.: "19 anos"
   altura: string | null // ex.: "174 cm"
   recompensa: number | null // em berries; null quando a API não tem
-  tripulacao: string | null // ex.: "The Chapeau de Paille crew"
+  tripulacao: string | null // ex.: "Straw Hat Pirates"
   fruta: FrutaDoDiabo | null // null quando não comeu nenhuma
   imagem: string | null
   primeiroCapitulo: number | null

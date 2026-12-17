@@ -17,7 +17,10 @@ type DetalhePageProps = {
 }
 
 const FORMATO_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+// Formato de um UUID: 8-4-4-4-12 caracteres hexadecimais.
 
+// Ecrã de detalhe (rota "/personagens/:id").
+// Responsável: Daniane Souza (card #3).
 export default function DetalhePage({ favoritos, aoAlternarFavorito }: DetalhePageProps) {
   const { id } = useParams()
   const [personagem, setPersonagem] = useState<Personagem | null>(null)
@@ -114,6 +117,7 @@ export default function DetalhePage({ favoritos, aoAlternarFavorito }: DetalhePa
             {personagem.fruta && (
               <Seccao titulo="Fruta do diabo">
                 <div className="flex items-center gap-5">
+                  {/* A imagem da fruta também vem da API. */}
                   {personagem.fruta.imagem && (
                     <img
                       src={personagem.fruta.imagem}

@@ -9,10 +9,11 @@ Aplicação web em React que obtém as personagens de One Piece de uma API públ
 ## Tema e API
 
 - **Tema:** 4. Enciclopédia de personagens (universo One Piece)
-- **Interface de programação:** [api-onepiece.com](https://api-onepiece.com), pública, sem chave e só de leitura
-  - Listagem: `GET https://api.api-onepiece.com/v2/characters/en`
-  - Detalhe: `GET https://api.api-onepiece.com/v2/characters/en/{id}`
-- A API não tem fotografias das personagens: a aplicação mostra avatares com as iniciais do nome.
+- **Interface de programação:** [One Piece API](https://www.onepieceapi.com) (onepieceapi.com), pública, gratuita, sem chave e só de leitura
+  - Listagem: `GET https://www.onepieceapi.com/api/characters?limit=100&page={n}` (no máximo 100 por pedido; a aplicação pede as páginas 4 de cada vez até chegar ao fim)
+  - Detalhe: `GET https://www.onepieceapi.com/api/characters/{id}` (o `id` é um código UUID)
+- A API traz o retrato de cada personagem e a imagem das frutas do diabo. Se uma imagem não carregar, o avatar mostra as iniciais do nome.
+- Começamos com a api-onepiece.com, que não tem imagens das personagens, e mudamos para esta API, que tem os mesmos dados (recompensa, tripulação, fruta, estado, idade e altura) e também as imagens. Não tem o cargo, por isso a ficha mostra a raça.
 
 ## Grupo e responsabilidades
 
