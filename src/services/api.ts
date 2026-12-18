@@ -187,7 +187,9 @@ export async function obterPersonagens(sinal: AbortSignal): Promise<Personagem[]
     pagina += paginas.length
   }
 
-  return todas.map(paraPersonagem)
+  return todas
+    .map(paraPersonagem)
+    .toSorted((a, b) => (b.recompensa ?? 0) - (a.recompensa ?? 0))
 }
 
 export async function obterPersonagem(id: string, sinal: AbortSignal): Promise<Personagem> {
