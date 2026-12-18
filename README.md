@@ -4,7 +4,9 @@ Trabalho prático da unidade curricular **Programação Web Avançada para Front
 
 Aplicação web em React que obtém as personagens de One Piece de uma API pública e permite pesquisá-las por nome, filtrá-las por estado, ver o detalhe de cada uma e guardá-las numa lista pessoal com notas.
 
-> Entrega: 17/12/2026 · Apresentação: 18/12/2026
+> Entrega e apresentação: 18/12/2026
+>
+> **Site publicado:** https://danianesouza.github.io/Projeto_PWAFE/ (GitHub Pages, atualizado a cada merge no `main`)
 
 ## Tema e API
 
@@ -19,10 +21,10 @@ Aplicação web em React que obtém as personagens de One Piece de uma API públ
 
 | Elemento | N.º | Responsável por | Cards |
 |---|---|---|---|
-| Daniane Souza | 2025055 | Estrutura do projeto, tema visual, rotas e layout, página de detalhe com cartaz "Procurado", "Lançar a bússola", README | #1 a #4, #23 |
-| Diogo Santos | 2025001 | Camada de serviço (`api.ts`), listagem com os três estados, cartões, avatar, recompensa e etiquetas, "Mostrar mais" | #5 a #8, #20 |
-| Daniel Souza | 2025057 | Pesquisa por nome, filtro por estado, contador de resultados, ordenação, pódio "Os Mais Procurados" | #9 a #12, #21 |
-| Guilherme Gomes | 2025132 | Lista pessoal (adicionar e remover), página "A minha lista", formulário de notas, nível de perigo e estatísticas da tripulação | #13 a #16, #22 |
+| Daniane Souza | 2025055 | Estrutura do projeto, tema visual, rotas e layout, página de detalhe com cartaz "Procurado", "Lançar a bússola", mudança para a One Piece API, publicação no GitHub Pages, README | #1 a #4, #23 |
+| Diogo Santos | 2025001 | Camada de serviço (`api.ts`), listagem com os três estados, cartões, avatar, recompensa e etiquetas, "Mostrar mais", nome japonês e primeira aparição, listagem pelos mais procurados | #5 a #8, #20 |
+| Daniel Souza | 2025057 | Pesquisa por nome, filtro por estado, contador de resultados, ordenação, pódio "Os Mais Procurados", histórico de recompensas e afiliações | #9 a #12, #21 |
+| Guilherme Gomes | 2025132 | Lista pessoal (adicionar e remover), página "A minha lista", formulário de notas, nível de perigo e estatísticas da tripulação, haki, aniversário e tipo de sangue | #13 a #16, #22 |
 
 - **Quadro de tarefas:** [GitHub Project "Enciclopédia One Piece"](https://github.com/users/DanianeSouza/projects/5)
 - **Divisão detalhada:** [`docs/divisao-tarefas.md`](docs/divisao-tarefas.md)
@@ -102,6 +104,15 @@ docs/
 - [x] Nível de perigo calculado a partir da recompensa e estatísticas da tripulação (#22)
 - [x] "Lançar a bússola": abre uma personagem ao acaso; cartaz "Procurado" no detalhe (#23)
 
+**Com a nova API (One Piece API)**
+
+- [x] Retrato de cada personagem nos cartões, no pódio e no cartaz; imagem da fruta do diabo no detalhe
+- [x] A listagem começa pelos mais procurados (ordenada pela recompensa)
+- [x] Detalhe com nome japonês e primeira aparição (capítulo e episódio)
+- [x] Histórico de recompensas com barras e afiliações atuais e antigas
+- [x] Haki, aniversário e tipo de sangue
+- [x] Publicação automática no GitHub Pages
+
 ## Documentação
 
 | Documento | Conteúdo |
@@ -119,4 +130,5 @@ Conforme a secção I do enunciado:
 | Parte | Ferramenta | Como foi usada |
 |---|---|---|
 | Estrutura inicial, documentação (casos de uso, diagramas, divisão de tarefas) e prompts de design | Claude (Anthropic) | Gerou uma primeira versão a partir do enunciado e das aulas; revista e ajustada pelo grupo |
+| Comparação de APIs e mudança para a One Piece API | Claude (Anthropic) | Testou alternativas e preparou a mudança e os guias das partes novas; o grupo reviu e submeteu por pull request |
 | Código das funcionalidades e dos extras | Claude (Anthropic) | Propôs o código de cada card, dividido em commits pequenos e com explicações, usando só a matéria das aulas; cada elemento estudou, testou e submeteu a sua parte por pull request |
