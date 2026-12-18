@@ -1,4 +1,4 @@
-import type { EstadoPersonagem, FrutaDoDiabo, Personagem } from '../types'
+import type { Afiliacao, EstadoPersonagem, FrutaDoDiabo, Personagem } from '../types'
 
 // One Piece API (https://www.onepieceapi.com): pública, gratuita e sem chave.
 // Traz os dados e também a imagem de cada personagem e de cada fruta do diabo.
@@ -85,6 +85,10 @@ function paraTripulacao(lista: AfiliacaoDaApi[] | null | undefined): string | nu
   return (piratas ?? atuais[0])?.name.en ?? null
 }
 
+function paraAfiliacoes(lista: AfiliacaoDaApi[] | null | undefined): Afiliacao[] {
+  return (lista ?? []).map((a) => ({ nome: a.name.en, atual: a.is_active }))
+}
+
 function paraFruta(lista: FrutaDaApi[] | null | undefined): FrutaDoDiabo | null {
   const fruta = (lista ?? []).find((f) => f.is_active) ?? lista?.[0]
   if (!fruta) return null
@@ -114,6 +118,7 @@ function paraPersonagem(p: PersonagemDaApi): Personagem {
     primeiroCapitulo: p.first_chapter ?? null,
     primeiroEpisodio: p.first_episode ?? null,
     historicoRecompensas: paraHistorico(p.bounties),
+    afiliacoes: paraAfiliacoes(p.affiliations),
   }
 }
 

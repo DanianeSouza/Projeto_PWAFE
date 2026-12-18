@@ -5,6 +5,7 @@ import BotaoFavorito from '../components/BotaoFavorito'
 import CartazProcurado from '../components/CartazProcurado'
 import Etiqueta from '../components/Etiqueta'
 import HistoricoRecompensas from '../components/HistoricoRecompensas'
+import ListaAfiliacoes from '../components/ListaAfiliacoes'
 import MensagemErro from '../components/MensagemErro'
 import Seccao from '../components/Seccao'
 import { obterPersonagem } from '../services/api'
@@ -110,6 +111,12 @@ export default function DetalhePage({ favoritos, aoAlternarFavorito }: DetalhePa
                 ))}
               </dl>
             </Seccao>
+
+            {personagem.afiliacoes.length > 0 && (
+              <Seccao titulo="Afiliações">
+                <ListaAfiliacoes afiliacoes={personagem.afiliacoes} />
+              </Seccao>
+            )}
 
             {/* Só faz sentido mostrar o histórico quando houve mais do que uma recompensa. */}
             {personagem.historicoRecompensas.length > 1 && (

@@ -15,6 +15,12 @@ export type FrutaDoDiabo = {
   imagem: string | null // URL da imagem da fruta
 }
 
+// Um grupo a que a personagem pertence (atual) ou pertenceu (antigo).
+export type Afiliacao = {
+  nome: string // ex.: "Heart Pirates"
+  atual: boolean
+}
+
 export type Personagem = {
   id: string // a API usa códigos (UUID), ex.: "7cc1d5ca-fb8c-46d4-b521-521fc7b28b3c"
   nome: string
@@ -30,6 +36,7 @@ export type Personagem = {
   primeiroCapitulo: number | null // capítulo do mangá em que aparece pela primeira vez
   primeiroEpisodio: number | null // episódio do anime em que aparece pela primeira vez
   historicoRecompensas: number[] // todas as recompensas, da menor para a maior
+  afiliacoes: Afiliacao[] // todos os grupos, atuais e antigos
 }
 
 // Valor do filtro: um dos estados ou "todos".
