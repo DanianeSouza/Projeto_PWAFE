@@ -7,7 +7,7 @@ Enciclopédia One Piece · PWAFE 2026/27
 | Actor | Tipo | Descrição |
 |---|---|---|
 | **Utilizador** | Principal | Pessoa que usa a aplicação no navegador, no computador ou no telemóvel. Não há autenticação (o enunciado não a pede). |
-| **API One Piece** | Secundário (sistema externo) | onepieceapi.com: interface de programação pública, gratuita, sem chave e só de leitura, que fornece a lista e o detalhe das personagens, com imagens. |
+| **One Piece API** | Secundário (sistema externo) | onepieceapi.com: interface de programação pública, gratuita, sem chave e só de leitura, que fornece a lista e o detalhe das personagens, com imagens. |
 
 ## Lista de casos de uso
 
@@ -127,7 +127,7 @@ Ficheiro editável: [`diagramas/casos-de-uso.drawio`](diagramas/casos-de-uso.dra
   - 3a. A validação falha: o sistema mostra cada mensagem junto ao seu campo ("Escolhe uma personagem.", "Dá entre 1 e 5 estrelas.", "Escreve pelo menos 10 caracteres." ou "No máximo 200 caracteres.") e não guarda nada.
 
 ### UC09 · Obter dados da API
-- **Actor:** API One Piece (secundário)
+- **Actor:** One Piece API (secundário)
 - **Fluxo principal:**
   1. O serviço (`src/services/api.ts`) faz `fetch` ao endereço da API.
   2. O serviço verifica `resposta.ok`.
