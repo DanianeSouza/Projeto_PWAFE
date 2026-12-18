@@ -50,6 +50,9 @@ type PersonagemDaApi = {
   races?: RacaDaApi[] | null
   first_chapter?: number | null
   first_episode?: number | null
+  haki?: string[] | null
+  birthday?: { day: number; month: number } | null
+  blood_type?: string | null
 }
 
 // ---- Conversão do formato da API para os nossos tipos (como na PL04) ----
@@ -83,6 +86,35 @@ function paraTripulacao(lista: AfiliacaoDaApi[] | null | undefined): string | nu
   const atuais = (lista ?? []).filter((a) => a.is_active)
   const piratas = atuais.find((a) => a.name.en.includes('Pirates'))
   return (piratas ?? atuais[0])?.name.en ?? null
+}
+
+const MESES = [
+  'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+  'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro',
+]
+
+// A API dá o dia e o mês em números (ex.: { day: 5, month: 5 }); aqui fica "5 de maio".
+// O mês 1 é janeiro, mas no array janeiro está na posição 0: por isso month - 1.
+function paraAniversario(data: { day: number; month: number } | null | undefined): string | null {
+  if (!data) return null
+  return `${data.day} de ${MESES[data.month - 1]}`
+}
+
+// "Unknown" quer dizer que não se sabe: fica null, e a ficha mostra "Desconhecido".
+function paraTipoSangue(tipo: string | null | undefined): string | null {
+  if (!tipo || tipo === 'Unknown') return null
+  return tipo
+}
+
+// A API escreve o haki em inglês; aqui fica em português.
+const NOMES_HAKI: Record<string, string> = {
+  observation: 'Observação',
+  armament: 'Armamento',
+  conquerors: 'Rei',
+}
+
+function paraHaki(lista: string[] | null | undefined): string[] {
+  return (lista ?? []).map((tipo) => NOMES_HAKI[tipo] ?? tipo)
 }
 
 function paraAfiliacoes(lista: AfiliacaoDaApi[] | null | undefined): Afiliacao[] {
@@ -119,6 +151,9 @@ function paraPersonagem(p: PersonagemDaApi): Personagem {
     primeiroEpisodio: p.first_episode ?? null,
     historicoRecompensas: paraHistorico(p.bounties),
     afiliacoes: paraAfiliacoes(p.affiliations),
+    haki: paraHaki(p.haki),
+    aniversario: paraAniversario(p.birthday),
+    tipoSangue: paraTipoSangue(p.blood_type),
   }
 }
 
