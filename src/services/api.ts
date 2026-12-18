@@ -50,6 +50,7 @@ type PersonagemDaApi = {
   races?: RacaDaApi[] | null
   first_chapter?: number | null
   first_episode?: number | null
+  haki?: string[] | null
 }
 
 // ---- Conversão do formato da API para os nossos tipos (como na PL04) ----
@@ -83,6 +84,17 @@ function paraTripulacao(lista: AfiliacaoDaApi[] | null | undefined): string | nu
   const atuais = (lista ?? []).filter((a) => a.is_active)
   const piratas = atuais.find((a) => a.name.en.includes('Pirates'))
   return (piratas ?? atuais[0])?.name.en ?? null
+}
+
+// A API escreve o haki em inglês; aqui fica em português.
+const NOMES_HAKI: Record<string, string> = {
+  observation: 'Observação',
+  armament: 'Armamento',
+  conquerors: 'Rei',
+}
+
+function paraHaki(lista: string[] | null | undefined): string[] {
+  return (lista ?? []).map((tipo) => NOMES_HAKI[tipo] ?? tipo)
 }
 
 function paraAfiliacoes(lista: AfiliacaoDaApi[] | null | undefined): Afiliacao[] {
@@ -119,6 +131,7 @@ function paraPersonagem(p: PersonagemDaApi): Personagem {
     primeiroEpisodio: p.first_episode ?? null,
     historicoRecompensas: paraHistorico(p.bounties),
     afiliacoes: paraAfiliacoes(p.affiliations),
+    haki: paraHaki(p.haki),
   }
 }
 

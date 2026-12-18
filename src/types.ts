@@ -37,6 +37,7 @@ export type Personagem = {
   primeiroEpisodio: number | null // episódio do anime em que aparece pela primeira vez
   historicoRecompensas: number[] // todas as recompensas, da menor para a maior
   afiliacoes: Afiliacao[] // todos os grupos, atuais e antigos
+  haki: string[] // ex.: ["Observação", "Armamento", "Rei"]; vazio se não tiver
 }
 
 // Valor do filtro: um dos estados ou "todos".

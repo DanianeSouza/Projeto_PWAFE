@@ -5,6 +5,7 @@ import BotaoFavorito from '../components/BotaoFavorito'
 import CartazProcurado from '../components/CartazProcurado'
 import Etiqueta from '../components/Etiqueta'
 import HistoricoRecompensas from '../components/HistoricoRecompensas'
+import EtiquetasHaki from '../components/EtiquetasHaki'
 import ListaAfiliacoes from '../components/ListaAfiliacoes'
 import MensagemErro from '../components/MensagemErro'
 import Seccao from '../components/Seccao'
@@ -111,6 +112,13 @@ export default function DetalhePage({ favoritos, aoAlternarFavorito }: DetalhePa
                 ))}
               </dl>
             </Seccao>
+
+            {/* Só as personagens que dominam haki têm esta secção. */}
+            {personagem.haki.length > 0 && (
+              <Seccao titulo="Haki">
+                <EtiquetasHaki haki={personagem.haki} />
+              </Seccao>
+            )}
 
             {personagem.afiliacoes.length > 0 && (
               <Seccao titulo="Afiliações">
