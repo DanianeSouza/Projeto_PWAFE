@@ -6,10 +6,11 @@ type MaisProcuradosProps = {
   top: Personagem[]; // as 3 maiores recompensas, por ordem (1.º, 2.º, 3.º)
 };
 // Cada degrau do pódio, pela posição (0 = 1.º lugar): altura da tábua e tom da madeira.
+// O número vai sem "º": a letra Bangers não tem esse símbolo e desenhava-o como um zero ("1.0").
 const DEGRAUS = [
-  { lugar: "1.º", altura: "h-40", cor: "bg-amber-800" },
-  { lugar: "2.º", altura: "h-28", cor: "bg-amber-700" },
-  { lugar: "3.º", altura: "h-24", cor: "bg-amber-600" },
+  { lugar: "1", altura: "h-40", cor: "bg-amber-800" },
+  { lugar: "2", altura: "h-28", cor: "bg-amber-700" },
+  { lugar: "3", altura: "h-24", cor: "bg-amber-600" },
 ];
 // O 1.º lugar fica ao centro: 2.º, 1.º, 3.º (classes order- do Tailwind).
 const ORDEM = ["order-2", "order-1", "order-3"];
