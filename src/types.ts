@@ -38,6 +38,8 @@ export type Personagem = {
   historicoRecompensas: number[] // todas as recompensas, da menor para a maior
   afiliacoes: Afiliacao[] // todos os grupos, atuais e antigos
   haki: string[] // ex.: ["Observação", "Armamento", "Rei"]; vazio se não tiver
+  aniversario: string | null // ex.: "5 de maio"
+  tipoSangue: string | null // ex.: "F" (os tipos de sangue de One Piece são X, F, S e XF)
 }
 
 // Valor do filtro: um dos estados ou "todos".

@@ -67,6 +67,8 @@ export default function DetalhePage({ favoritos, aoAlternarFavorito }: DetalhePa
         ['Raça', personagem.raca],
         ['Idade', personagem.idade],
         ['Altura', personagem.altura],
+        ['Aniversário', personagem.aniversario],
+        ['Tipo de sangue', personagem.tipoSangue],
         ['Tripulação', personagem.tripulacao],
         ['Primeira aparição', primeiraAparicao(personagem.primeiroCapitulo, personagem.primeiroEpisodio)],
       ]
