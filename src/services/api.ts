@@ -1,4 +1,4 @@
-import type { EstadoPersonagem, FrutaDoDiabo, Personagem } from '../types'
+import type { Afiliacao, EstadoPersonagem, FrutaDoDiabo, Personagem } from '../types'
 
 // One Piece API (https://www.onepieceapi.com): pública, gratuita e sem chave.
 // Traz os dados e também a imagem de cada personagem e de cada fruta do diabo.
@@ -65,25 +65,33 @@ function paraEstado(status: string | null | undefined): EstadoPersonagem {
 // ou, se não houver nenhuma ativa, a maior de todas.
 function paraRecompensa(lista: RecompensaDaApi[] | null | undefined): number | null {
   if (!lista || lista.length === 0) return null
-  const atual = lista.find((recompensa) => recompensa.is_active)
-  const valor = atual
-    ? atual.amount
-    : Math.max(...lista.map((recompensa) => recompensa.amount))
+  const atual = lista.find((r) => r.is_active)
+  const valor = atual ? atual.amount : Math.max(...lista.map((r) => r.amount))
   return valor > 0 ? valor : null
+}
+
+// Todas as recompensas que a personagem já teve, da menor para a maior.
+// [...] copia o array antes de ordenar: sort altera o array em que é chamado.
+function paraHistorico(lista: RecompensaDaApi[] | null | undefined): number[] {
+  const valores = (lista ?? []).map((r) => r.amount).filter((valor) => valor > 0)
+  return [...valores].sort((a, b) => a - b)
 }
 
 // Uma personagem pode ter várias afiliações (ex.: Luffy: "Four Emperors" e "Straw Hat Pirates").
 // Para a tripulação escolhemos a atual que seja de piratas; se não houver, a primeira atual.
 function paraTripulacao(lista: AfiliacaoDaApi[] | null | undefined): string | null {
-  const atuais = (lista ?? []).filter((afiliacao) => afiliacao.is_active)
-  const piratas = atuais.find((afiliacao) => afiliacao.name.en.includes('Pirates'))
+  const atuais = (lista ?? []).filter((a) => a.is_active)
+  const piratas = atuais.find((a) => a.name.en.includes('Pirates'))
   return (piratas ?? atuais[0])?.name.en ?? null
 }
 
-function paraFruta(lista: FrutaDaApi[] | null | undefined): FrutaDoDiabo | null {
-  const fruta = (lista ?? []).find((item) => item.is_active) ?? lista?.[0]
-  if (!fruta) return null
+function paraAfiliacoes(lista: AfiliacaoDaApi[] | null | undefined): Afiliacao[] {
+  return (lista ?? []).map((a) => ({ nome: a.name.en, atual: a.is_active }))
+}
 
+function paraFruta(lista: FrutaDaApi[] | null | undefined): FrutaDoDiabo | null {
+  const fruta = (lista ?? []).find((f) => f.is_active) ?? lista?.[0]
+  if (!fruta) return null
   return {
     nome: fruta.name.en,
     nomeJapones: fruta.name.romaji ?? null,
@@ -97,6 +105,7 @@ function paraPersonagem(p: PersonagemDaApi): Personagem {
   return {
     id: p.id,
     nome: p.name.en,
+    // Junta a escrita japonesa e a leitura em letras latinas; filter tira as que faltarem.
     nomeJapones: [p.name.jp, p.name.romaji].filter((parte) => parte).join(' · ') || null,
     estado: paraEstado(p.status),
     raca: p.races?.[0]?.name.en ?? null,
@@ -108,6 +117,8 @@ function paraPersonagem(p: PersonagemDaApi): Personagem {
     imagem: p.image_url ?? null,
     primeiroCapitulo: p.first_chapter ?? null,
     primeiroEpisodio: p.first_episode ?? null,
+    historicoRecompensas: paraHistorico(p.bounties),
+    afiliacoes: paraAfiliacoes(p.affiliations),
   }
 }
 
@@ -132,7 +143,7 @@ export async function obterPersonagens(sinal: AbortSignal): Promise<Personagem[]
 
   while (!acabou) {
     const paginas = [pagina, pagina + 1, pagina + 2, pagina + 3]
-    const resultados = await Promise.all(paginas.map((numero) => pedirPagina(numero, sinal)))
+    const resultados = await Promise.all(paginas.map((n) => pedirPagina(n, sinal)))
 
     for (const lote of resultados) {
       todas.push(...lote)
@@ -154,10 +165,6 @@ export async function obterPersonagem(id: string, sinal: AbortSignal): Promise<P
     throw new Error(`Erro no pedido: ${resposta.status}`)
   }
 
-  const dados: PersonagemDaApi | null = await resposta.json()
-  if (dados === null) {
-    throw new Error('Esta personagem não existe.')
-  }
-
+  const dados: PersonagemDaApi = await resposta.json()
   return paraPersonagem(dados)
 }
