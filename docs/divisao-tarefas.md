@@ -28,7 +28,9 @@ O card [#17](https://github.com/DanianeSouza/Projeto_PWAFE/issues/17) (revisão 
 | 09–13/12 | Desenvolvimento dos cards, com um pull request por card |
 | 14–15/12 | Integração, design responsivo e correcções |
 | 16/12 | Card #17: build final, README e ensaio da apresentação |
-| **17/12, 23:59** | **Entrega**: ligação ao repositório no Google Classroom |
+| 17/12 | Site publicado no GitHub Pages; mudança para a One Piece API (onepieceapi.com), com imagens |
+| 17–18/12 | Novos dados no detalhe: nome japonês e primeira aparição (Diogo), histórico de recompensas e afiliações (Daniel), haki, aniversário e tipo de sangue (Guilherme) |
+| **18/12** | **Entrega**: ligação ao repositório no Google Classroom |
 | **18/12, à tarde** | **Apresentação**: 10 minutos, com a aplicação a funcionar |
 
 ## Ordem de integração
